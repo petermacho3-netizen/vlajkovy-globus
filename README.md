@@ -1,6 +1,10 @@
-# Vlajkový glóbus
+# Hlavička – objav svet
 
 Zemepisná hra pre deti: vlajky, hlavné mestá, hymny, slávne stavby a slávni ľudia.
+
+**Autor:** Ing. Peter Macho
+
+Hra je zadarmo pre všetky deti, bez reklám a bez zbierania údajov. Pokrok hráčov sa ukladá len v ich zariadení.
 
 **Hrať:** https://petermacho3-netizen.github.io/vlajkovy-globus/
 
