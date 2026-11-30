@@ -294,6 +294,7 @@ body.classmode #qBody h2{font-size:clamp(26px,3.4vw,46px)}body.classmode #qBody 
 .tbtn{border-radius:12px;border:var(--bw) solid var(--line);padding:8px 0;font-size:18px;font-weight:800;display:flex;flex-direction:column;align-items:center;background:var(--panel);color:var(--ink)}.tbtn small{font-size:10px;font-weight:600}
 .d0{background:#C7F0D2!important;color:#14532D!important}.d1{background:#FFE8A3!important;color:#713F12!important}.d2{background:#FFC9C9!important;color:#7F1D1D!important}.tbtn.on{outline:3px solid var(--gold)}
 .tpick{display:flex;flex-direction:column;gap:8px;width:100%;padding:10px;border-radius:16px;background:var(--panel)}.tkey{text-align:left;padding-left:20px;font-size:14px}.tkey li{margin-bottom:6px}
+.sexp{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.sexp .chipb{padding:10px}
 /* modal */
 #modal{position:fixed;inset:0;z-index:40;background:rgba(5,8,25,.72);display:flex;align-items:center;justify-content:center;padding:16px}
 #modal .box{width:100%;max-width:460px;max-height:92vh;overflow:auto;background:var(--bg);color:var(--ink);border-radius:26px;padding:20px;border:var(--bw) solid var(--line);display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center;animation:pop .35s}
@@ -377,7 +378,8 @@ body.classmode #qBody h2{font-size:clamp(26px,3.4vw,46px)}body.classmode #qBody 
  <div class="card" id="newp" style="display:flex;flex-direction:column;gap:14px">
   <label class="lab" for="pname">Ako sa voláš?</label>
   <input class="name" id="pname" maxlength="14" autocomplete="off" placeholder="Tvoje meno">
-  <div class="lab">Koľko máš rokov?</div>
+  <div class="lab">Si chlapec alebo dievča?</div>
+  <div class="lab" id="ageLab">Koľko máš rokov?</div>
   <div id="newAge"></div>
   <div class="lab" id="glab">Vyber si sprievodcu</div>
   <div class="gpick" id="gpick" role="group" aria-labelledby="glab"></div>
@@ -462,10 +464,11 @@ const GUIDES={
 };
 const WRONG=['Tesne vedľa, skús to ešte raz.','To nebude ono. Skús inú možnosť.','Nevadí, aj omylom sa človek učí. Ešte raz!','Skoro! Pozri sa lepšie a skús znova.'];
 const LEVELS=[0,60,150,300,500,800,1200,1700,2400,3200];
+const TITLESF=['Nováčka','Cestovateľka','Prieskumníčka','Objaviteľka','Navigátorka','Kapitánka','Dobrodružka','Znalkyňa sveta','Majsterka máp','Legenda glóbusu'];
 const TITLES=['Nováčik','Cestovateľ','Prieskumník','Objaviteľ','Navigátor','Kapitán','Dobrodruh','Znalec sveta','Majster máp','Legenda glóbusu'];
 const xpFor=l=>l<=10?LEVELS[l-1]:3200+(l-10)*1000;
 function levelOf(xp){let l=1;while(xp>=xpFor(l+1))l++;return l;}
-const titleOf=l=>TITLES[Math.min(l,10)-1];
+const titleOf=l=>(P&&P.sex==='f'?TITLESF:TITLES)[Math.min(l,10)-1];
 const HINT_COST=15;
 
 /* ---------- ikony ---------- */
@@ -1066,7 +1069,7 @@ function skNext(){const G=SKG;G.i++;qDots(G.list.length,G.i);const nx=$('#qNext'
 function skTap(e){const G=SKG;if(!G||!G.wait)return;G.wait=false;const svg=$('#skSvg'),r=svg.getBoundingClientRect(),s=Math.min(r.width/G.W,r.height/G.H),x=(e.clientX-r.left-(r.width-G.W*s)/2)/s,y=(e.clientY-r.top-(r.height-G.H*s)/2)/s;
  const ll=G.pr.invert([x,y]),[name,lat,lon,fact]=G.list[G.i],p=G.pr([lon,lat]),km=Math.round(d3.geoDistance(ll,[lon,lat])*KM);const n=km<=15?10:km<=40?6:km<=80?3:0;if(n===10)G.score++;G.earned+=n;P.coins+=n;P.xp+=n;save();refreshTop();
  $('#skMarks').insertAdjacentHTML('beforeend',`<line x1="${x}" y1="${y}" x2="${p[0]}" y2="${p[1]}" stroke="currentColor" stroke-dasharray="4 4" stroke-width="2"/><circle cx="${x}" cy="${y}" r="7" fill="#FF6B6B"/><circle cx="${p[0]}" cy="${p[1]}" r="9" fill="#3CCB7F" stroke="#fff" stroke-width="3"/><text x="${p[0]+12}" y="${p[1]+5}" class="sk-lbl">${esc(name)}</text>`);
- $('#qNext').disabled=false;say(`${n>=6?okWord():'Tesne vedľa!'} Bol si ${km} kilometrov od cieľa. ${fact}${n?` Získavaš ${n} ${curWord(n)}.`:''}`,n>=6?'happy':'sad');}
+ $('#qNext').disabled=false;say(`${n>=6?okWord():'Tesne vedľa!'} Od cieľa to bolo ${km} ${kmW(km)}. ${fact}${n?` Získavaš ${n} ${curWord(n)}.`:''}`,n>=6?'happy':'sad');}
 /* prehľad pre rodičov */
 function parentView(){const done=C.filter(c=>P.done[c.cc]),miss=Object.keys(P.miss||{}).map(k=>byCc[k]).filter(Boolean),mx=P.mx||{};
  const rows=CONTS.map(k=>{const all=C.filter(c=>c.cont===k);return `<tr><td>${k}</td><td>${all.filter(c=>P.done[c.cc]).length} / ${all.length}</td></tr>`;}).join('');
@@ -1122,7 +1125,7 @@ function moreCards(){const day=adventDay();return `<div class="sect wide">Každ�
  <div class="card"><h3>Puzzle mapy</h3><p>Ťukaj na mape svetadielu, kde leží krajina, a mapa sa vyfarbí.</p><button class="btn small" id="chPz">Skladať mapu</button></div>
  <div class="card"><h3>Moje Slovensko</h3><p>Mestá na mape Slovenska a kvíz o našej krajine.</p><button class="btn small" id="chSk">Spoznať Slovensko</button></div>
  <div class="sect wide">Pre rodičov a školu</div>
- <div class="card"><h3>Prehľad pre rodičov</h3><p>Čo sa ${esc(P.name)} naučil a kde ešte robí chyby.</p><button class="btn small ghost" id="chPar">Zobraziť prehľad</button></div>
+ <div class="card"><h3>Prehľad pre rodičov</h3><p>Čo sa ${esc(P.name)} ${P.sex==='f'?'naučila':'naučil'} a kde ešte robí chyby.</p><button class="btn small ghost" id="chPar">Zobraziť prehľad</button></div>
  <div class="card"><h3>Režim pre triedu</h3><p>Veľké otázky na tabuľu alebo televízor. Trieda háda spolu, odpoveď ukážeš tlačidlom.</p><button class="btn small ghost" id="chCls">Spustiť pre triedu</button></div>
  <div class="sect wide">Výzvy a kvízy</div>`;}
 function bindMore(){const b=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f;};b('chChest',chestOpen);b('chAdv',adventOpen);b('chStory',startStory);b('chMem',startMemory);b('chSpr',startSprint);b('chPz',puzzleMenu);b('chSk',skMenu);b('chPar',parentView);b('chCls',startClass);b('chAge',ageSettings);b('chWrite',startWrite);b('chColor',startColor);}
@@ -1263,7 +1266,7 @@ function wrCheck(timeout){const W=WR,w=W.list[W.i];if(W.done)return;W.done=true;
   if(exact.has(v)){ok++;fb.push(`<li>✅ ${esc(v)}</li>`);}else if(loose.has(strip(v))){half++;fb.push(`<li>🟡 ${esc(v)} – správne sa píše <b>${esc(loose.get(strip(v)))}</b></li>`);}else fb.push(`<li>❌ ${esc(v)} – to tu nepasuje</li>`);});
  const n=ok*4+half*2;if(ok===3)W.score++;W.earned+=n;P.coins+=n;P.xp+=n;save();refreshTop();document.querySelectorAll('.wrin').forEach(f=>f.disabled=true);$('#wrOk').disabled=true;
  const ex=sample(list,Math.min(6,list.length)).join(', ');
- $('#wrRes').innerHTML=`<ul class="wrfb">${fb.join('')||'<li>Nič si nenapísal.</li>'}</ul><p style="margin:6px 0 0;font-size:15px">Ďalšie správne odpovede: ${esc(ex)}</p>`;$('#qNext').disabled=false;
+ $('#wrRes').innerHTML=`<ul class="wrfb">${fb.join('')||(P.sex==='f'?'<li>Nič si nenapísala.</li>':'<li>Nič si nenapísal.</li>')}</ul><p style="margin:6px 0 0;font-size:15px">Ďalšie správne odpovede: ${esc(ex)}</p>`;$('#qNext').disabled=false;
  say(ok===3?`${okWord()} Všetky tri sú správne!`:ok+half>0?`${ok+half} z troch je dobre.${half?' Pozor na mäkčene a dĺžne.':''}`:timeout?'Čas vypršal! Nabudúce to stihneš.':'Skús to nabudúce.',ok===3?'happy':'sad');}
 /* nastavenie veku a časovača */
 function ageSettings(){const a=P.age||'k';modal(`<h2>Vek a časovač</h2><p style="margin:0">Podľa veku sa vyberajú hádanky, pravopis a dĺžka časovača.</p><div class="agechips">${AGES.map(([k,t,n])=>`<button class="chipb ${a===k?'on':''}" data-age="${k}"><b>${n}</b><small>${t}</small></button>`).join('')}</div>
@@ -1308,11 +1311,11 @@ const hm=m=>{m=((m%1440)+1440)%1440;return `${Math.floor(m/60)}:${String(m%60).p
 function tzQ(){const [city,tz]=pick(TZ),now=new Date(),ob=tzOff('Europe/Bratislava',now),ot=tzOff(tz,now),diff=Math.round(ot-ob),base=12*60,ans=hm(base+diff);
  const opts=new Set([ans]);[-60,60,-120,120,-30,180,-180].forEach(d=>{if(opts.size<4)opts.add(hm(base+diff+d));});
  const h=Math.abs(diff)/60,word=diff>0?'viac':'menej',hs=Number.isInteger(h)?h:h.toString().replace('.',',');
- return{id:'tz',q:`Keď je u nás na Slovensku 12:00, koľko je hodín v meste ${city}?`,media:'',opts:shuffle([...opts]).map(v=>[v,v]),good:ans,after:diff?`V meste ${city} je teraz o ${hs} ${h===1?'hodinu':h<5?'hodiny':'hodín'} ${word} ako u nás.`:`V meste ${city} je rovnaký čas ako u nás.`};}
+ return{id:'tz',q:`Keď je u nás na Slovensku 12:00, koľko je hodín v meste ${city}?`,media:'',opts:shuffle([...opts]).map(v=>[v,v]),good:ans,after:diff?`V meste ${city} je teraz o ${hs} ${!Number.isInteger(h)?'hodiny':h===1?'hodinu':h<5?'hodiny':'hodín'} ${word} ako u nás.`:`V meste ${city} je rovnaký čas ako u nás.`};}
 function clockSVG(h,m){const a=(h%12+m/60)*30,b=m*6;return `<svg viewBox="-60 -60 120 120" class="clock"><circle r="56" fill="#fff" stroke="#1B1B2F" stroke-width="4"/>${Array.from({length:12},(_,i)=>`<text x="${Math.sin(i*Math.PI/6)*44}" y="${-Math.cos(i*Math.PI/6)*44+5}" text-anchor="middle" font-size="13" font-weight="800" fill="#1B1B2F">${i||12}</text>`).join('')}<line x2="0" y2="-28" stroke="#1B1B2F" stroke-width="6" stroke-linecap="round" transform="rotate(${a})"/><line x2="0" y2="-42" stroke="#E63946" stroke-width="3.500" stroke-linecap="round" transform="rotate(${b})"/><circle r="4" fill="#1B1B2F"/></svg>`;}
 function clockQ(){const a=ageOf(),h=rndi(1,12),m=a===1?pick([0,30]):pick([0,15,30,45]),txt=(H,M)=>`${H}:${String(M).padStart(2,'0')}`,ans=txt(h,m);
  const opts=new Set([ans]);while(opts.size<4){const H=((h+rndi(-2,2)+11)%12)+1,M=a===1?pick([0,30]):pick([0,15,30,45]);opts.add(txt(H,M));}
- const word={0:'presne',15:'štvrť na',30:'pol',45:'trištvrte na'}[m],nh=(h%12)+1;const say2=m===0?`Je presne ${h} hodín.`:`Je ${word} ${m===15?nh:nh}.`;
+ const word={0:'presne',15:'štvrť na',30:'pol',45:'trištvrte na'}[m],nh=(h%12)+1;const say2=m===0?(h===1?'Je presne jedna hodina.':h<5?`Je presne ${h} hodiny.`:`Je presne ${h} hodín.`):`Je ${word} ${m===15?nh:nh}.`;
  return{id:'cl',q:'Koľko je hodín?',media:`<div style="display:flex;justify-content:center">${clockSVG(h,m)}</div>`,opts:shuffle([...opts]).map(v=>[v,v]),good:ans,after:`Hodiny ukazujú ${ans}.`};}
 MODES.time={t:'Hodiny a časové pásma',d:'Prečítaj čas na hodinách a zisti, koľko je hodín inde vo svete.',n:()=>99,items:()=>Array.from({length:8},(_,i)=>{const a=ageOf();return a===1||(a===2&&i<4)?clockQ():tzQ();}),ok:()=>1};
 /* rozprávky a povesti, zvuky */
@@ -1456,7 +1459,7 @@ const _vocItem=vocItem;vocItem=function(lg,v,dir){const r=_vocItem(lg,v,dir),a=a
  const pool=VOC.filter(x=>x!==v&&x[L.i]!==v[L.i]&&(a===1?vgOf(x)!==g:vgOf(x)===g));const w=sample(pool,3);if(w.length<3)return r;
  r.opts=shuffle([v].concat(w)).map(x=>dir===0?[x[L.i],x[L.i]]:[x[0],`${x[1]} ${x[0]}`]);return r;};
 /* ---------- metriky pre rodičov: čo dieťa vie a na čom popracovať ---------- */
-const SKILLS={vlajky:['🏳️','Vlajky','Nakreslite spolu vlajky, ktoré si pomýlil(a), a hľadajte, čím sa od seba líšia.'],
+const SKILLS={vlajky:['🏳️','Vlajky','Nakreslite spolu vlajky, ktoré dieťa pomýlilo, a hľadajte, čím sa od seba líšia.'],
  mesta:['🏙️','Hlavné mestá','Hrajte sa pri jedle: rodič povie krajinu, dieťa hlavné mesto, a potom naopak.'],
  mapa:['🗺️','Mapa a susedia','Hľadajte krajiny na glóbuse alebo mape a ukazujte si, s kým susedia.'],
  kultura:['🎭','Ľudia, zvyky a zaujímavosti','Pozrite si spolu fotky alebo krátke video o krajine, ktorá dieťa zaujala, a porozprávajte sa o nej.'],
@@ -1974,6 +1977,22 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 ['chTests'].forEach(x=>{SMALL_OK.add(x);});['chGlobe','chTests','chWeek'].forEach(x=>PRE_OK.add(x));SMALL_OK.add('chWeek');
 /* po prihlásení začíname vo Výzvach */
 const _enter19=enter;enter=function(p,first){const r=_enter19(p,first);showTab('chall');return r;};
+/* ---------- chlapec / dievča a správne tvary slov ---------- */
+const kmW=k=>k===1?'kilometer':k>=2&&k<=4?'kilometre':'kilometrov';
+const GENF=[['Obišiel si','Obišla si'],['si trafil','si trafila'],['si vyfarbil','si vyfarbila'],['si mal ','si mala '],['si nenapísal','si nenapísala'],['Stihol si','Stihla si'],['si spolu prišiel','si spolu prišla'],
+ ['Tomu hovorím cestovateľ!','Tomu hovorím cestovateľka!'],['Si lepší navigátor ako ja.','Si lepšia navigátorka ako ja.'],['Obišiel si celý svet','Obišla si celý svet']];
+function genderize(t){if(!P||P.sex!=='f'||typeof t!=='string')return t;for(const [m,f] of GENF)t=t.split(m).join(f);return t;}
+const _say20=say;say=function(t,m){return _say20(genderize(t),m);};
+const _YLAB=YLAB;
+function ylab(y){const m=_YLAB(y);if(!P||P.sex!=='f')return m;return {'Škôlkar':'Škôlkarka','Prvák':'Prváčka','Objaviteľ':'Objaviteľka','Veľký objaviteľ':'Veľká objaviteľka'}[m]||m;}
+const _mc2=moreCards2;moreCards2=function(){return _mc2().replace(_YLAB(ageY()),ylab(ageY()));};
+let newSex='m';
+function sexPicker(cur,attr){return `<div class="sexp"><button type="button" class="chipb ${cur!=='f'?'on':''}" ${attr}="m"><b>👦 Chlapec</b></button><button type="button" class="chipb ${cur==='f'?'on':''}" ${attr}="f"><b>👧 Dievča</b></button></div>`;}
+(function(){const a=$('#ageLab');if(!a)return;a.insertAdjacentHTML('beforebegin',`<div id="newSexBox">${sexPicker(newSex,'data-ns')}</div>`);
+ document.querySelectorAll('[data-ns]').forEach(b=>b.onclick=()=>{newSex=b.dataset.ns;document.querySelectorAll('[data-ns]').forEach(x=>x.classList.toggle('on',x===b));});})();
+const _np20=newPlayer;newPlayer=function(name,guide){const p=_np20(name,guide);p.sex=newSex;return p;};
+const _ageSet20=ageSettings;ageSettings=function(){_ageSet20();const h=document.querySelector('#mbox h2');if(h){h.textContent='Kto si a koľko máš rokov?';}if(h)h.insertAdjacentHTML('afterend',sexPicker(P.sex,'data-sx'));
+ document.querySelectorAll('[data-sx]').forEach(b=>b.onclick=()=>{P.sex=b.dataset.sx;save();refreshTop();ageSettings();});};
 const NEAR={"is": {"a": "dk", "km": 280, "t": "Najbližšie je Grónsko a to patrí Dánsku.", "d": ["no", "gb", "ca"]}, "mt": {"a": "it", "km": 80, "t": "Najbližšie je talianska Sicília.", "d": ["tn", "ly", "gr"]}, "bh": {"a": "sa", "km": 25, "t": "S Bahrajnom ju spája aj most cez more.", "d": ["ir", "kw", "ae"]}, "jp": {"a": "ru", "km": 40, "t": "Ruský ostrov Sachalin je od japonského ostrova Hokkaido len kúsok.", "d": ["cn", "ph", "kp"]}, "mv": {"a": "in", "km": 130, "t": "Najbližšie sú indické ostrovy Lakadivy.", "d": ["lk", "om", "mu"]}, "ph": {"a": "my", "km": 40, "t": "Najbližšie má k malajzijskej časti ostrova Borneo.", "d": ["id", "jp", "vn"]}, "sg": {"a": "my", "km": 1, "t": "Singapur a Malajziu spája hrádza s cestou, ktorá meria asi kilometer.", "d": ["id", "th", "bn"]}, "lk": {"a": "in", "km": 30, "t": "Medzi Srí Lankou a Indiou je reťaz plytčín a ostrovčekov, volá sa Adamov most.", "d": ["mv", "bd", "mm"]}, "cv": {"a": "sn", "km": 570, "t": "Kapverdy ležia v Atlantiku neďaleko západného pobrežia Afriky.", "d": ["pt", "ma", "gn"]}, "km": {"a": "fr", "km": 70, "t": "Najbližšie je ostrov Mayotte a ten patrí Francúzsku.", "d": ["za", "ke", "tz"]}, "mg": {"a": "fr", "km": 130, "t": "Pri Madagaskare leží malý ostrov Juan de Nova a ten patrí Francúzsku.", "d": ["za", "tz", "ke"]}, "mu": {"a": "fr", "km": 170, "t": "Najbližšie je ostrov Réunion a ten patrí Francúzsku.", "d": ["sc", "mg", "km"]}, "st": {"a": "gq", "km": 190, "t": "Najbližšie je ostrov Bioko a ten patrí Rovníkovej Guinei.", "d": ["ng", "gh", "ao"]}, "sc": {"a": "fr", "km": 210, "t": "Najbližšie sú malé ostrovy Glorieuses a tie patria Francúzsku.", "d": ["mu", "mg", "ke"]}, "ag": {"a": "gb", "km": 40, "t": "Najbližšie je ostrov Montserrat a ten patrí Spojenému kráľovstvu.", "d": ["dm", "lc", "bb"]}, "bs": {"a": "gb", "km": 50, "t": "Najbližšie sú ostrovy Turks a Caicos a tie patria Spojenému kráľovstvu.", "d": ["jm", "ht", "mx"]}, "bb": {"a": "lc", "km": 150, "t": "Barbados je najvýchodnejší ostrov v Karibiku.", "d": ["tt", "gd", "ve"]}, "dm": {"a": "fr", "km": 30, "t": "Dominika leží medzi francúzskymi ostrovmi Guadeloupe a Martinik.", "d": ["ag", "lc", "bb"]}, "gd": {"a": "vc", "km": 6, "t": "Ostrovy Grenadíny si delí Grenada so Svätým Vincentom.", "d": ["tt", "ve", "bb"]}, "jm": {"a": "us", "km": 130, "t": "Najbližšie je malý ostrov Navassa a ten patrí USA.", "d": ["ht", "mx", "hn"]}, "kn": {"a": "nl", "km": 13, "t": "Najbližšie je ostrov Sint Eustatius a ten patrí Holandsku.", "d": ["ag", "dm", "lc"]}, "lc": {"a": "fr", "km": 35, "t": "Najbližšie je ostrov Martinik a ten patrí Francúzsku.", "d": ["bb", "gd", "tt"]}, "vc": {"a": "gd", "km": 6, "t": "Ostrovy Grenadíny si delí Svätý Vincent s Grenadou.", "d": ["bb", "tt", "dm"]}, "tt": {"a": "ve", "km": 11, "t": "Trinidad od Venezuely oddeľuje len úzky morský prieliv.", "d": ["gd", "gy", "co"]}, "au": {"a": "pg", "km": 5, "t": "Austrálsky ostrov Saibai leží len pár kilometrov od Papuy-Novej Guiney.", "d": ["id", "nz", "fj"]}, "fj": {"a": "fr", "km": 280, "t": "Najbližšie sú ostrovy Wallis a Futuna a tie patria Francúzsku.", "d": ["vu", "ws", "nz"]}, "ki": {"a": "us", "km": 220, "t": "Najbližší je malý atol Palmyra a ten patrí USA.", "d": ["mh", "fj", "ws"]}, "mh": {"a": "ki", "km": 340, "t": "Ostrovy oboch krajín ležia v Tichom oceáne neďaleko rovníka.", "d": ["fm", "pw", "jp"]}, "fm": {"a": "pw", "km": 400, "t": "Oba štáty tvoria stovky malých ostrovov v Tichom oceáne.", "d": ["mh", "ph", "jp"]}, "nr": {"a": "ki", "km": 290, "t": "Najbližšie je kiribatský ostrov Banaba.", "d": ["mh", "sb", "fj"]}, "nz": {"a": "au", "km": 620, "t": "Najbližšie je austrálsky ostrov Macquarie, ďaleko na juhu.", "d": ["fj", "to", "pg"]}, "pw": {"a": "id", "km": 220, "t": "Najbližšie sú indonézske ostrovy.", "d": ["ph", "fm", "jp"]}, "ws": {"a": "us", "km": 70, "t": "Najbližšie je Americká Samoa a tá patrí USA.", "d": ["to", "fj", "nz"]}, "sb": {"a": "pg", "km": 10, "t": "Najbližšie je ostrov Bougainville a ten patrí Papue-Novej Guinei.", "d": ["vu", "au", "fj"]}, "to": {"a": "fr", "km": 250, "t": "Najbližšie sú ostrovy Wallis a Futuna a tie patria Francúzsku.", "d": ["ws", "nz", "vu"]}, "vu": {"a": "sb", "km": 150, "t": "Na juhu je blízko aj Nová Kaledónia, ktorá patrí Francúzsku.", "d": ["fj", "au", "pg"]}, "cy": {"a": "tr", "km": 70, "t": "Na sever od Cypru leží Turecko.", "d": ["gr", "eg", "il"]}};
 /* ---------- trest za zlú odpoveď ---------- */
 const PENALTY=2;
