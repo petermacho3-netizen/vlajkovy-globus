@@ -287,6 +287,13 @@ body.classmode #qBody h2{font-size:clamp(26px,3.4vw,46px)}body.classmode #qBody 
 .ageinfo{text-align:left;font-size:14px;line-height:1.4;background:var(--panel);border-radius:14px;padding:10px 12px}
 .opts.big .opt{font-size:46px;min-height:96px;line-height:1}.kidq{font-size:64px;text-align:center;line-height:1.1}.kidcnt{font-size:40px;text-align:center;line-height:1.3;padding:10px;background:var(--panel);border-radius:18px;letter-spacing:4px}
 .ospk{margin-left:6px;font-size:16px;opacity:.75;cursor:pointer;padding:2px 4px;border-radius:8px}
+.tbar{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;background:var(--panel);border-radius:14px;padding:8px 10px;font-size:14px;margin-bottom:6px}
+.tres{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:16px;background:var(--panel);border-radius:22px}.tnum{font-size:26px;font-weight:900}.tpts{font-size:64px;font-weight:900;line-height:1}.tpts span{font-size:20px}.thint{opacity:.8;font-size:14px}
+.tinfo{text-align:left;font-size:14px;margin:0}.tleg{font-size:12px;margin:0}.tleg span{padding:2px 6px;border-radius:6px;font-weight:700}
+.tsect{align-self:flex-start;font-weight:800;margin-top:6px}.tgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:100%}
+.tbtn{border-radius:12px;border:var(--bw) solid var(--line);padding:8px 0;font-size:18px;font-weight:800;display:flex;flex-direction:column;align-items:center;background:var(--panel);color:var(--ink)}.tbtn small{font-size:10px;font-weight:600}
+.d0{background:#C7F0D2!important;color:#14532D!important}.d1{background:#FFE8A3!important;color:#713F12!important}.d2{background:#FFC9C9!important;color:#7F1D1D!important}.tbtn.on{outline:3px solid var(--gold)}
+.tpick{display:flex;flex-direction:column;gap:8px;width:100%;padding:10px;border-radius:16px;background:var(--panel)}.tkey{text-align:left;padding-left:20px;font-size:14px}.tkey li{margin-bottom:6px}
 /* modal */
 #modal{position:fixed;inset:0;z-index:40;background:rgba(5,8,25,.72);display:flex;align-items:center;justify-content:center;padding:16px}
 #modal .box{width:100%;max-width:460px;max-height:92vh;overflow:auto;background:var(--bg);color:var(--ink);border-radius:26px;padding:20px;border:var(--bw) solid var(--line);display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center;animation:pop .35s}
@@ -398,7 +405,7 @@ body.classmode #qBody h2{font-size:clamp(26px,3.4vw,46px)}body.classmode #qBody 
  <aside id="side">
   <div class="guide-box" id="gbMain"><div class="guide"></div><div class="bubble" aria-live="polite"><span class="gn"></span><span class="tx"></span></div></div>
   <div id="selcard"></div>
-  <nav class="tabs" role="tablist"><button role="tab" data-tab="globe" aria-selected="true">Glóbus</button><button role="tab" data-tab="chall" aria-selected="false">Výzvy</button><button role="tab" data-tab="shop" aria-selected="false">Šatník</button><button role="tab" data-tab="coll" aria-selected="false">Zbierka</button></nav>
+  <nav class="tabs" role="tablist"><button role="tab" data-tab="chall" aria-selected="true">Výzvy</button><button role="tab" data-tab="globe" aria-selected="false">Glóbus</button><button role="tab" data-tab="shop" aria-selected="false">Šatník</button><button role="tab" data-tab="coll" aria-selected="false">Zbierka</button></nav>
  </aside>
 </section>
 
@@ -1109,7 +1116,7 @@ function moreCards(){const day=adventDay();return `<div class="sect wide">Každ�
  <div class="card mcard"><div class="mrow"><div class="chesticon">${chestReady()?'🎁':'✅'}</div><div><h3>Denná truhlica</h3><p>${chestReady()?'Raz za deň ťa čaká prekvapenie. Otvor ju!':'Dnes si ju už otvoril. Zajtra bude nová.'}</p></div></div><button class="btn small ${chestReady()?'gold':'ghost'}" id="chChest" ${chestReady()?'':'disabled'}>Otvoriť truhlicu</button></div>
  <div class="card mcard advcard"><div class="mrow"><div class="chesticon">🎄</div><div><h3>Adventný kalendár</h3><p>Vianoce po svete: každý deň od 1. do 24. decembra jedna krajina. ${day?'Dnes je otvorené okienko '+Math.min(day,24)+'.':'Otvorí sa 1. decembra.'}</p></div></div><button class="btn small gold" id="chAdv">Otvoriť kalendár</button></div>
  ${storyCard()}
- <div class="sect wide">Mini-hry</div>${moreCards2()}${moreCards3()}${moreCards4()}${typeof moreCards5==='function'?moreCards5():''}${typeof moreCards6==='function'?moreCards6():''}
+ <div class="sect wide">Mini-hry</div>${moreCards2()}${moreCards3()}${moreCards4()}${typeof moreCards5==='function'?moreCards5():''}${typeof moreCards6==='function'?moreCards6():''}${typeof moreCards7==='function'?moreCards7():''}
  <div class="card"><h3>Pexeso vlajok</h3><p>Nájdi dvojice vlajka a názov krajiny. ${P.mem?'Rekord: '+P.mem+' ťahov.':''}</p><button class="btn small" id="chMem">Hrať pexeso</button></div>
  <div class="card"><h3>Vlajkový šprint</h3><p>Koľko vlajok stihneš za 60 sekúnd? ${P.spr?'Rekord: '+P.spr+'.':''}</p><button class="btn small" id="chSpr">Štart!</button></div>
  <div class="card"><h3>Puzzle mapy</h3><p>Ťukaj na mape svetadielu, kde leží krajina, a mapa sa vyfarbí.</p><button class="btn small" id="chPz">Skladať mapu</button></div>
@@ -1803,6 +1810,170 @@ const _misToday17=misToday;misToday=function(){if(ageY()<=5&&(!P.mis||P.mis.d!==
 /* najmenším otvoríme rovno ich kategóriu */
 const _renderChall17=renderChall;renderChall=function(){if(P){const i=CATS.findIndex(c=>c[0]==='mali'),m=CATS.splice(i,1)[0];if(ageY()<=6)CATS.unshift(m);else CATS.push(m);if(ageY()<=5&&P.cat===undefined)P.cat='mali';}_renderChall17();};
 BADGES.push(['mali','Prvé poznávanie','🧸',[10,40,100],()=>(P.sk&&P.sk.mali?P.sk.mali.f:0),'správnych odpovedí na prvý pokus']);
+/* ---------- geometria, Slovensko, dejiny, prvá pomoc ---------- */
+const GEOM=[
+[1,'🔺','Koľko strán má trojuholník?',['3','4','5','6'],'Trojuholník má tri strany a tri rohy. Preto sa volá troj-uholník.'],
+[1,'⬛','Koľko strán má štvorec?',['4','3','5','6'],'Štvorec má štyri rovnako dlhé strany.'],
+[1,'⚪','Ktorý tvar nemá žiadne rohy?',['Kruh','Štvorec','Trojuholník','Obdĺžnik'],'Kruh je celý okrúhly, preto nemá žiadne rohy.'],
+[1,'⚽','Aký tvar má lopta?',['Guľa','Kocka','Valec','Ihlan'],'Lopta je guľa. Je okrúhla zo všetkých strán.'],
+[1,'🎲','Aký tvar má hracia kocka?',['Kocka','Guľa','Valec','Kužeľ'],'Hracia kocka je kocka. Má šesť rovnakých štvorcových stien.'],
+[1,'🛞','Aký tvar má koleso?',['Kruh','Štvorec','Trojuholník','Obdĺžnik'],'Koleso je okrúhle, preto sa dobre kotúľa.'],
+[1,'🚪','Aký tvar majú obyčajne dvere?',['Obdĺžnik','Kruh','Trojuholník','Hviezda'],'Dvere majú tvar obdĺžnika. Dve strany sú dlhé a dve kratšie.'],
+[2,'🎲','Koľko stien má kocka?',['6','4','8','12'],'Kocka má šesť stien. Spočítaj bodky na hracej kocke, od jednej po šesť.'],
+[2,'📦','Koľko vrcholov má kocka?',['8','6','12','4'],'Kocka má osem vrcholov, to sú jej rohy.'],
+[2,'🥫','Aký tvar má plechovka?',['Valec','Kužeľ','Guľa','Kocka'],'Plechovka je valec. Hore aj dole má kruh.'],
+[2,'🍦','Aký tvar má kornútik na zmrzlinu?',['Kužeľ','Valec','Ihlan','Kocka'],'Kornútik je kužeľ. Dole má špičku a hore kruh.'],
+[2,'🏜️','Aký tvar majú pyramídy v Egypte?',['Ihlan','Kužeľ','Valec','Guľa'],'Pyramídy majú tvar ihlanu so štvorcovou podstavou.'],
+[2,'📐','Koľko stupňov má pravý uhol?',['90','45','180','360'],'Pravý uhol má 90 stupňov. Nájdeš ho v rohu zošita aj stola.'],
+[2,'🟨','Štvorec má stranu 5 cm. Aký má obvod?',['20 cm','10 cm','25 cm','15 cm'],'Obvod je súčet všetkých strán: 5 + 5 + 5 + 5 = 20 cm.'],
+[2,'🏡','Záhrada má 10 m a 6 m. Koľko metrov plota treba okolo nej?',['32 m','16 m','60 m','26 m'],'Obvod obdĺžnika: 10 + 6 + 10 + 6 = 32 metrov.'],
+[2,'🛤️','Ako sa volajú dve priamky, ktoré sa nikdy nepretnú?',['Rovnobežky','Kolmice','Uhlopriečky','Polomery'],'Rovnobežky sa nikdy nepretnú, ako koľajnice na trati.'],
+[2,'🟥','Obdĺžnik má strany 4 cm a 3 cm. Aký má obvod?',['14 cm','12 cm','7 cm','24 cm'],'4 + 3 + 4 + 3 = 14 cm.'],
+[3,'🟩','Aký obsah má obdĺžnik so stranami 6 cm a 4 cm?',['24 cm²','20 cm²','10 cm²','48 cm²'],'Obsah obdĺžnika je dĺžka krát šírka: 6 × 4 = 24 štvorcových centimetrov.'],
+[3,'🧱','Koberec má 3 m a 2 m. Akú plochu zakryje?',['6 m²','5 m²','10 m²','12 m²'],'3 × 2 = 6 štvorcových metrov.'],
+[3,'🔺','Koľko stupňov majú spolu všetky uhly v trojuholníku?',['180','90','360','270'],'Súčet vnútorných uhlov každého trojuholníka je 180 stupňov.'],
+[3,'⭕','Koľko stupňov má celý kruh?',['360','180','90','100'],'Celé otočenie dokola je 360 stupňov.'],
+[3,'📏','Kruh má polomer 4 cm. Aký má priemer?',['8 cm','4 cm','2 cm','16 cm'],'Priemer je dvakrát dlhší ako polomer.'],
+[3,'📐','Ako sa volá uhol, ktorý je menší ako pravý uhol?',['Ostrý','Tupý','Priamy','Plný'],'Ostrý uhol má menej ako 90 stupňov, tupý viac ako 90 a menej ako 180.'],
+[3,'🔺','Ako sa volá trojuholník, ktorý má všetky strany rovnako dlhé?',['Rovnostranný','Pravouhlý','Rovnoramenný','Tupouhlý'],'Rovnostranný trojuholník má všetky tri strany aj uhly rovnaké.'],
+[3,'⬛','Štvorec má stranu 7 cm. Aký má obsah?',['49 cm²','28 cm²','14 cm²','56 cm²'],'7 × 7 = 49 štvorcových centimetrov.'],
+[3,'📐','Pre aký trojuholník platí Pytagorova veta?',['Pravouhlý','Každý','Rovnostranný','Tupouhlý'],'Pytagorova veta a² + b² = c² platí len v pravouhlom trojuholníku.']];
+const SKX=[
+[1,'🇸🇰','Aké farby má slovenská vlajka?',['Biela, modrá, červená','Červená, biela, zelená','Modrá, žltá, biela','Čierna, červená, žltá'],'Slovenská vlajka je bielo-modro-červená a má na sebe štátny znak.'],
+[1,'🥟','Ktoré jedlo je typicky slovenské?',['Bryndzové halušky','Pizza','Sushi','Hamburger'],'Bryndzové halušky sú slovenské národné jedlo.'],
+[1,'🏔️','Ako sa volajú najvyššie hory Slovenska?',['Vysoké Tatry','Alpy','Karpaty v Rumunsku','Pyreneje'],'Vysoké Tatry sú najvyššie pohorie Slovenska.'],
+[1,'🌊','Ktorá veľká rieka tečie cez Bratislavu?',['Dunaj','Váh','Hron','Hornád'],'Cez Bratislavu tečie Dunaj, druhá najdlhšia rieka Európy.'],
+[1,'🎶','Ktorý slovenský hudobný nástroj patrí do zoznamu UNESCO?',['Fujara','Gitara','Klavír','Bubon'],'Fujara je dlhá pastierska píšťala. Patrí do nehmotného dedičstva UNESCO.'],
+[2,'🏰','Ktorý slovenský hrad patrí medzi najväčšie hradné komplexy v strednej Európe?',['Spišský hrad','Bojnický zámok','Devín','Oravský hrad'],'Spišský hrad je jeden z najväčších hradných komplexov v strednej Európe a patrí do UNESCO.'],
+[2,'🏘️','Ktorá dedinka s drevenými domčekmi patrí do UNESCO?',['Vlkolínec','Čičmany','Terchová','Ždiar'],'Vlkolínec pri Ružomberku je zachovalá horská dedina zapísaná v UNESCO.'],
+[2,'🗡️','Ktorý slávny zbojník pochádzal z Terchovej?',['Juraj Jánošík','Matúš Čák','Ľudovít Štúr','Svätopluk'],'Juraj Jánošík sa narodil v Terchovej. Podľa povesti bral bohatým a dával chudobným.'],
+[2,'💶','Od ktorého roku platíme na Slovensku eurom?',['2009','1993','2004','2015'],'Euro platí na Slovensku od 1. januára 2009. Predtým sme mali slovenské koruny.'],
+[2,'🇪🇺','Od ktorého roku je Slovensko v Európskej únii?',['2004','1993','2009','2000'],'Slovensko vstúpilo do Európskej únie 1. mája 2004.'],
+[2,'👥','Koľko ľudí žije približne na Slovensku?',['Asi 5,4 milióna','Asi 54 miliónov','Asi 540 tisíc','Asi 10 miliónov'],'Na Slovensku žije približne 5,4 milióna obyvateľov.'],
+[2,'🧑‍🚀','Kto bol Milan Rastislav Štefánik?',['Astronóm, generál a letec','Kráľ Veľkej Moravy','Zbojník','Spevák'],'Štefánik bol astronóm, generál a letec a pomohol založiť Československo.'],
+[2,'✍️','Kto uzákonil spisovnú slovenčinu?',['Ľudovít Štúr','Juraj Jánošík','Milan Rastislav Štefánik','Andrej Hlinka'],'Ľudovít Štúr s priateľmi uzákonil spisovnú slovenčinu v roku 1843.'],
+[3,'🏛️','Koľko poslancov má Národná rada Slovenskej republiky?',['150','100','200','80'],'V Národnej rade sedí 150 poslancov.'],
+[3,'📉','Kde je najnižšie miesto Slovenska?',['Pri obci Klin nad Bodrogom','V Bratislave','Pri Komárne','Pri Štúrove'],'Najnižšie miesto Slovenska je pri Kline nad Bodrogom, asi 94 metrov nad morom.'],
+[3,'💧','Ktoré je najväčšie a najhlbšie pleso v Tatrách na slovenskej strane?',['Veľké Hincovo pleso','Štrbské pleso','Popradské pleso','Zelené pleso'],'Veľké Hincovo pleso je naše najväčšie a najhlbšie prírodné jazero.'],
+[3,'📚','Ktorá inštitúcia s pomníkom v Martine vznikla v roku 1863?',['Matica slovenská','Slovenská akadémia vied','Slovenské národné divadlo','Univerzita Komenského'],'Matica slovenská vznikla v Martine v roku 1863.'],
+[3,'🏛️','V ktorej budove v Bratislave sídli prezident?',['V Grasalkovičovom paláci','Na Bratislavskom hrade','V Primaciálnom paláci','V Dóme sv. Martina'],'Prezident Slovenskej republiky sídli v Grasalkovičovom paláci.'],
+[3,'⛪','Ktoré ďalšie mesto na východe Slovenska patrí so svojím námestím do UNESCO?',['Bardejov','Poprad','Michalovce','Humenné'],'Historické jadro Bardejova je zapísané v UNESCO.']];
+const DEJ=[
+[1,'🦣','Na koho poľovali pravekí ľudia?',['Na mamuty','Na dinosaury','Na robotov','Na drakov'],'Pravekí ľudia lovili mamuty a bývali aj v jaskyniach.'],
+[1,'🦖','Žili ľudia v čase dinosaurov?',['Nie, dinosaury vyhynuli dávno pred ľuďmi','Áno, spolu','Len v Afrike','Len v zime'],'Dinosaury vyhynuli asi pred 66 miliónmi rokov, dávno predtým, ako sa objavili ľudia.'],
+[1,'🏜️','Kto postavil pyramídy v Gíze?',['Starí Egypťania','Rimania','Vikingovia','Indiáni'],'Pyramídy postavili starí Egypťania ako hrobky pre svojich panovníkov.'],
+[1,'🐴','Na čom jazdili stredovekí rytieri?',['Na koňoch','Na bicykloch','Na slonoch','Na motorkách'],'Rytieri jazdili na koňoch a nosili brnenie.'],
+[1,'🏰','Kde bývali králi a šľachtici?',['Na hradoch a zámkoch','V jaskyniach','V stanoch','V paneláku'],'Králi a šľachtici bývali na hradoch a neskôr na zámkoch.'],
+[2,'📖','Kto v Európe vynašiel kníhtlač?',['Johannes Gutenberg','Leonardo da Vinci','Isaac Newton','Galileo Galilei'],'Gutenberg vynašiel kníhtlač s pohyblivými písmenami okolo roku 1450.'],
+[2,'⛵','Ktorý moreplavec doplával v roku 1492 do Ameriky?',['Krištof Kolumbus','Marco Polo','Vasco da Gama','James Cook'],'Kolumbus chcel doplávať do Indie, no doplával do Ameriky.'],
+[2,'🌕','Kto bol prvý človek na Mesiaci?',['Neil Armstrong','Jurij Gagarin','Buzz Aldrin','Ivan Bella'],'Neil Armstrong vystúpil na Mesiac v roku 1969.'],
+[2,'✝️','Ktorí bratia prišli v roku 863 na Veľkú Moravu?',['Konštantín a Metod','Samo a Svätopluk','Gutenberg a Kolumbus','Štúr a Hurban'],'Konštantín, neskôr nazvaný Cyril, a Metod priniesli písmo hlaholiku a bohoslužby v reči ľudu.'],
+[2,'👑','Ktorá panovníčka zaviedla povinnú školskú dochádzku?',['Mária Terézia','Kleopatra','Alžbeta II.','Katarína Veľká'],'Mária Terézia zaviedla povinnú školskú dochádzku v roku 1774.'],
+[2,'🇨🇿','V ktorom roku vzniklo Československo?',['1918','1945','1993','1848'],'Československo vzniklo 28. októbra 1918 po prvej svetovej vojne.'],
+[2,'🔔','Ako sa volá udalosť z novembra 1989, po ktorej nastala u nás demokracia?',['Nežná revolúcia','Slovenské národné povstanie','Francúzska revolúcia','Pražská jar'],'Nežná revolúcia začala 17. novembra 1989 a bola pokojná, bez násilia.'],
+[2,'🏛️','Kde nechali Rimania na Slovensku nápis z roku 179?',['Na hradnej skale v Trenčíne','Na Devíne','V Tatrách','V Košiciach'],'Rímski vojaci vytesali nápis do skaly pod Trenčianskym hradom.'],
+[3,'🏅','Kde sa v staroveku konali prvé olympijské hry?',['V Olympii v Grécku','V Ríme','V Aténach v roku 1896','V Egypte'],'Staroveké olympijské hry sa konali v Olympii. Novodobé začali v Aténach v roku 1896.'],
+[3,'⚔️','Kedy vypuklo Slovenské národné povstanie?',['29. augusta 1944','1. januára 1993','17. novembra 1989','28. októbra 1918'],'Povstanie proti fašizmu začalo 29. augusta 1944 a jeho centrom bola Banská Bystrica.'],
+[3,'🌍','V ktorých rokoch bola druhá svetová vojna?',['1939 – 1945','1914 – 1918','1950 – 1953','1848 – 1849'],'Druhá svetová vojna trvala od roku 1939 do roku 1945.'],
+[3,'🧱','Ktorý múr padol v roku 1989?',['Berlínsky múr','Čínsky múr','Hadriánov val','Múr nárekov'],'Pád Berlínskeho múru v roku 1989 bol symbolom konca rozdelenej Európy.'],
+[3,'👑','Ktoré mesto bolo korunovačným mestom uhorských kráľov?',['Bratislava','Košice','Nitra','Trnava'],'V Dóme svätého Martina v Bratislave korunovali uhorských kráľov a kráľovné od roku 1563 do roku 1830.'],
+[3,'🗡️','Koho nazývali pánom Váhu a Tatier?',['Matúša Čáka Trenčianskeho','Juraja Jánošíka','Svätopluka','Pribinu'],'Matúš Čák Trenčiansky ovládal okolo roku 1300 veľkú časť dnešného Slovenska.'],
+[3,'🗼','V ktorom roku vypukla Francúzska revolúcia?',['1789','1492','1848','1918'],'Francúzska revolúcia začala v roku 1789 dobytím Bastily.'],
+[3,'🏰','Ako sa volal panovník Samovej ríše?',['Samo','Svätopluk','Pribina','Rastislav'],'Samova ríša vznikla v 7. storočí a jej panovníkom bol kupec Samo.']];
+const PPQ=[
+[1,'🚑','Na aké číslo zavoláš záchranku?',['155','150','158','100'],'Záchranka má číslo 155. Hasiči 150 a polícia 158.'],
+[1,'📞','Ktoré tiesňové číslo funguje v celej Európe?',['112','155','911','123'],'Číslo 112 funguje v celej Európskej únii, aj bez kreditu.'],
+[1,'🚒','Na aké číslo zavoláš hasičov?',['150','155','158','160'],'Hasiči majú číslo 150.'],
+[1,'👮','Na aké číslo zavoláš políciu?',['158','150','155','111'],'Polícia má číslo 158.'],
+[1,'🩹','Čo urobíš s malou odreninou na kolene?',['Umyjem ju čistou vodou a dám náplasť','Zalepím ju žuvačkou','Nechám ju špinavú','Natriem ju maslom'],'Ranku opláchni čistou vodou a prelep náplasťou. Povedz to dospelému.'],
+[1,'🔥','Čo urobíš, keď sa popáliš o hrniec?',['Chladím ranu pod tečúcou vodou','Natriem ju maslom','Dám na ňu ľad priamo','Nič'],'Popáleninu chladíme pod tečúcou vodou aspoň desať minút. Maslo ani ľad priamo nedávame.'],
+[1,'🆘','Vidíš, že sa niekto zranil. Čo urobíš ako prvé?',['Zavolám dospelého alebo pomoc','Utečiem','Odfotím ho','Budem sa smiať'],'Najdôležitejšie je privolať pomoc. Aj malé dieťa môže zachrániť život.'],
+[2,'👃','Čo urobíš, keď ti tečie krv z nosa?',['Predkloním hlavu a stlačím nos','Zakloním hlavu dozadu','Ľahnem si na chrbát','Budem skákať'],'Hlavu predkloníme, aby krv netiekla do hrdla, a na pár minút stlačíme mäkkú časť nosa.'],
+[2,'🐝','Čo urobíš po bodnutí včelou?',['Vyberiem žihadlo a miesto chladím','Poškriabem to','Natriem to blatom','Nič'],'Žihadlo opatrne vyberieme a miesto chladíme. Ak človek ťažko dýcha alebo opúcha, voláme 155.'],
+[2,'🕷️','Ako vyberieme kliešťa?',['Pinzetou, opatrne a celého','Natrieme ho maslom','Spálime ho','Necháme ho tam'],'Kliešťa chytíme pinzetou čo najbližšie pri koži a vytiahneme. Miesto potom vydezinfikujeme.'],
+[2,'📞','Čo povieš, keď voláš záchranku?',['Kto som, čo sa stalo a kde sme','Len svoje meno','Nič, hneď zložím','Akú mám obľúbenú farbu'],'Povedz, kto si, čo sa stalo a kde ste. Hovor pokojne a nezavesuj ako prvý.'],
+[2,'🦺','Na čo musíš myslieť, skôr ako niekomu pomôžeš?',['Na vlastnú bezpečnosť','Na desiatu','Na mobil','Na nič'],'Najprv sa uisti, že ti nehrozí nebezpečenstvo, napríklad od áut, ohňa alebo elektriny.'],
+[2,'🛌','Do akej polohy dáme človeka v bezvedomí, ktorý dýcha?',['Do stabilizovanej polohy na boku','Posadíme ho','Postavíme ho','Necháme ho na bruchu bez pomoci'],'Stabilizovaná poloha na boku udrží voľné dýchacie cesty.'],
+[2,'☀️','Čo pomôže človeku s úpalom?',['Tieň, chladenie a pitie vody','Beh na slnku','Teplá deka','Sladkosti'],'Človeka s úpalom presunieme do tieňa, chladíme ho a dáme mu piť.'],
+[2,'🦶','Čo urobíš pri vyvrtnutom členku?',['Chladím ho a nohu nechám v pokoji vyloženú','Behám ďalej','Nohu masírujem','Dám ju do horúcej vody'],'Členok chladíme, znehybníme a nohu vyložíme vyššie.'],
+[3,'💓','Čo robíme, keď človek nedýcha?',['Voláme 155 a stláčame hrudník','Dáme mu vodu','Necháme ho tak','Čakáme, kým sa prebudí'],'Pri zástave voláme 155 a začneme stláčať hrudník. Operátor nám poradí, ako na to.'],
+[3,'⏱️','Ako rýchlo stláčame hrudník pri oživovaní?',['100 až 120-krát za minútu','10-krát za minútu','30-krát za minútu','300-krát za minútu'],'Stláčame 100 až 120-krát za minútu do hĺbky 5 až 6 centimetrov.'],
+[3,'⚡','Čo je AED?',['Prístroj, ktorý pomôže obnoviť činnosť srdca','Lieky na kašeľ','Druh obväzu','Hasiaci prístroj'],'Automatický externý defibrilátor sám hovorí, čo treba robiť. Nájdeš ho na letiskách, v obchodoch aj na úradoch.'],
+[3,'🩸','Ako zastavíme silné krvácanie?',['Silným tlakom priamo na ranu','Umytím teplou vodou','Fúkaním na ranu','Zdvihnutím človeka'],'Na ranu silno tlačíme, najlepšie cez obväz alebo čistú látku, a voláme 155.'],
+[3,'🫁','Čo urobíš, keď sa niekto dusí a nevie kašľať?',['Udriem ho medzi lopatky a volám pomoc','Dám mu piť','Položím ho na chrbát','Nič'],'Pri dusení dáme päť úderov medzi lopatky. Ak to nepomôže, voláme 155 a operátor poradí ďalej.'],
+[3,'😮','Ktoré príznaky môžu znamenať mozgovú porážku?',['Pokles kútika úst, slabá ruka, zlá reč','Kašeľ a nádcha','Svrbenie kože','Hlad'],'Pri poklesnutom kútiku úst, slabosti ruky alebo poruche reči hneď voláme 155. Rozhoduje čas.'],
+[3,'⚡','Niekoho zasiahol elektrický prúd. Čo urobíš najprv?',['Vypnem prúd a nedotknem sa ho holými rukami','Hneď ho chytím za ruku','Polejem ho vodou','Odídem'],'Najprv musí byť vypnutý prúd, inak by zasiahol aj teba.']];
+const KHELP=[['Kto príde, keď niečo horí?',['🚒','🚜','🚌'],'Hasiči prídu, keď niečo horí. Voláme ich na číslo 150.'],['Kto pomáha chorým ľuďom?',['🧑‍⚕️','🧑‍🍳','🧑‍🚀'],'Lekár pomáha chorým ľuďom.'],
+ ['Čo príde, keď sa niekto zraní?',['🚑','🚂','🚲'],'Sanitka so záchranármi. Voláme ju na číslo 155.'],['Čo dáme na odreté koleno?',['🩹','🍫','🧸'],'Na odreninu dáme náplasť. Najprv ju umyjeme čistou vodou.'],
+ ['Čo si dáš na hlavu, keď ideš na bicykli?',['⛑️','🎩','👑'],'Na bicykli vždy nosíme prilbu.'],['Kto ti pomôže, keď sa stratíš?',['👮','🦹','🤡'],'Policajt ti pomôže, keď sa stratíš.'],
+ ['Čoho sa nesmieš dotknúť?',['🔥','🧸','🍎'],'Oheň páli. Nikdy sa ho nedotýkaj.'],['Čo nám povie, kedy môžeme prejsť cez cestu?',['🚦','🎈','🌳'],'Semafor. Na zelenú môžeme prejsť.']];
+const KHN={'🚒':'hasiči','🚜':'traktor','🚌':'autobus','🧑‍⚕️':'lekár','🧑‍🍳':'kuchár','🧑‍🚀':'astronaut','🚑':'sanitka','🚂':'vlak','🚲':'bicykel','🩹':'náplasť','🍫':'čokoláda','🧸':'medvedík','⛑️':'prilba','🎩':'klobúk','👑':'koruna','👮':'policajt','🦹':'zloduch','🤡':'šašo','🔥':'oheň','🍎':'jablko','🚦':'semafor','🎈':'balón','🌳':'strom'};
+function bankItem(r,pre,i){return{id:pre+i,q:r[2],media:`<div class="vocw"><span class="voce">${r[1]}</span></div>`,opts:shuffle(r[3].map(v=>[v,v])),good:r[3][0],after:r[4]};}
+function mkBankMode(key,t,d,B){MODES[key]={t,d,n:()=>B.length,items:()=>{const y=typeof ageY==='function'?ageY():9,L=ageOf();const pool=B.filter(r=>r[0]<=L);return sample(pool,Math.min(8,pool.length)).map(r=>bankItem(r,key,B.indexOf(r)));},ok:()=>1};}
+mkBankMode('geom','Geometria hrou','Tvary, telesá, obvod a obsah. Koľko plota treba okolo záhrady?',GEOM);
+mkBankMode('skx','Spoznaj Slovensko','Hrady, UNESCO, Štefánik, Štúr, Jánošík a čo ešte nevieš o našej krajine.',SKX);
+mkBankMode('dej','Dejiny','Od mamutov cez rytierov až po Nežnú revolúciu. Svetové aj slovenské dejiny.',DEJ);
+mkBankMode('pp','Prvá pomoc','Čo robiť pri odrenine, popálenine či krvácaní z nosa a kam zavolať pomoc.',PPQ);
+MODES.k_help={t:'Kto pomôže?',d:'Hasiči, záchranka, policajt a čo robiť, keď sa niečo stane. Pre najmenších.',n:()=>KHELP.length,items:()=>sample(KHELP,8).map((r,i)=>({id:'h'+KHELP.indexOf(r),q:r[0],media:'<div class="kidq">🆘</div>',opts:shuffle(r[1].map(e=>[KHN[e],e])),good:KHN[r[1][0]],after:r[2],big:1,lab:r[0]})),ok:()=>1};
+Object.assign(SKMAP,{geom:'matika',skx:'sk',dej:'dejiny',pp:'pomoc',k_help:'pomoc'});
+SKILLS.dejiny=['🏰','Dejiny','Pozrite si spolu hrad alebo múzeum vo vašom okolí a porozprávajte sa, ako sa tam kedysi žilo.'];
+SKILLS.pomoc=['⛑️','Prvá pomoc','Naučte sa spolu tiesňové čísla 112 a 155 a vyskúšajte si stabilizovanú polohu na boku.'];
+BADGES.push(['dejiny','Dejiny','🏰',[10,40,100],()=>(P.sk&&P.sk.dejiny?P.sk.dejiny.f:0),'správnych odpovedí na prvý pokus'],['pomoc','Záchranár','⛑️',[10,40,100],()=>(P.sk&&P.sk.pomoc?P.sk.pomoc.f:0),'správnych odpovedí na prvý pokus']);
+MIS.push(['dej3','Odpovedz správne na 3 otázky z dejín',3,e=>e.ok&&e.s==='dejiny'],['pp3','Odpovedz správne na 3 otázky z prvej pomoci',3,e=>e.ok&&e.s==='pomoc'],['geo3','Vyrieš 3 úlohy z geometrie',3,e=>e.ok&&e.k==='geom']);
+['m:k_help'].forEach(x=>SMALL_OK.add(x));['m:k_help','m:pp','m:geom','m:skx','m:dej'].forEach(x=>PRE_OK.add(x));
+/* nové a upravené kategórie */
+CATS.forEach(c=>{if(c[0]==='logika'){c[3].push('m:geom');}if(c[0]==='sk'){c[2]='Slovensko a dejiny';c[3].push('m:skx','m:dej');}if(c[0]==='mali')c[3].push('m:k_help');
+ if(c[0]==='svet'){c[3].unshift('chGlobe');c[3]=c[3].filter(x=>x!=='chDuel');}if(c[0]==='rodic'){c[1]='👪';c[2]='Rodičia';c[3]=['chPar','chAge','chWeek'];c[4]=null;}});
+CATS.splice(CATS.findIndex(c=>c[0]==='rodic'),0,['pomoc','⛑️','Prvá pomoc',['m:pp','m:k_help'],()=>[okCount('pp')+okCount('k_help'),PPQ.length+KHELP.length,8]],['skola','🏫','Škola a skupiny',['chTests','chCls','chDuel'],null]);
+/* ---------- Škola a skupiny: 50 testov s rovnakými otázkami na všetkých zariadeniach ---------- */
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const sshuf=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const TTHEMES=[['Zemepis','🌍'],['Príroda a veda','🔬'],['Slovensko a dejiny','🇸🇰'],['Matematika a geometria','📐'],['Mix všetkého','🎲']];
+const tDiff=n=>{const d=(n-1)%10;return d<3?0:d<7?1:2;};const TDN=['ľahký','stredný','ťažký'];
+function tText(l,q,o,a,e){return{l,mk:r=>({q,media:e?`<div class="vocw"><span class="voce">${e}</span></div>`:'',opts:sshuf(o.map(v=>[v,v]),r),good:o[0],after:a})};}
+function tBank(theme){const B=[],tx=(arr,f)=>arr.forEach(x=>B.push(f(x)));
+ const five=r=>tText(r[0],r[2],r[3],r[4],r[1]),three=(l)=>r=>tText(l,r[0],r[1],r[2]),rid=r=>tText(r[0],r[1],r[2],r[3]);
+ const cs=C.slice().sort((a,b)=>a.cc<b.cc?-1:1);
+ const ctry=()=>cs.forEach(c=>{const l=c.cont==='Európa'?1:2;
+  B.push({l,mk:r=>{const w=sshuf(cs.filter(x=>x!==c&&x.cont===c.cont),r).slice(0,3);return{q:'Ktorej krajine patrí táto vlajka?',media:`<img class="bigflag" src="${flagURL[c.cc]}" alt="Vlajka">`,opts:sshuf([c].concat(w),r).map(x=>[x.cc,x.name]),good:c.cc,after:`Je to vlajka krajiny ${c.name}.`};}});
+  if(c.cap)B.push({l:l+1,mk:r=>{const w=sshuf(cs.filter(x=>x!==c&&x.cont===c.cont&&x.cap),r).slice(0,3);return{q:`Ktoré je hlavné mesto krajiny ${c.name}?`,media:`<img class="bigflag" src="${flagURL[c.cc]}" alt="Vlajka">`,opts:sshuf([c].concat(w),r).map(x=>[x.cc,x.cap]),good:c.cc,after:`Hlavné mesto je ${c.cap}.`};}});});
+ if(theme===0||theme===4){ctry();tx(RECORDS,three(2));}
+ if(theme===1||theme===4){tx(FYZ,five);tx(CHEM,five);tx(SPACE,three(2));}
+ if(theme===2||theme===4){tx(SKQ,three(1));tx(SKX,five);tx(DEJ,five);}
+ if(theme===3||theme===4){tx(GEOM,five);tx(RIDDLES,rid);}
+ if(theme===4)tx(PPQ,five);
+ return B;}
+function buildTest(n){const th=Math.floor((n-1)/10),d=tDiff(n),r=mulberry(n*7919+101);const ok=[[1],[1,2],[2,3]][d];
+ let pool=tBank(th).filter(b=>ok.includes(b.l));if(th===0&&d===0)pool=pool.filter(b=>b.l===1);
+ return sshuf(pool,r).slice(0,10).map((b,i)=>Object.assign(b.mk(r),{id:'t'+n+'_'+i}));}
+MODES.test={t:'Test',d:'',n:()=>10,items:t=>buildTest(+t||1),ok:()=>false};
+let TT=null;
+function startTest(n){closeModal();TT={n,t0:Date.now(),iv:null};startQuiz('test',n);}
+function tFmt(ms){const s=Math.floor(ms/1000);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;}
+const _qzNext19=qzNext;qzNext=function(){const r=_qzNext19();if(QZ&&QZ.k==='test'&&TT&&QZ.i<QZ.list.length){const b=$('#qBody');if(b&&!b.querySelector('.tbar')){b.insertAdjacentHTML('afterbegin',`<div class="tbar"><b>Test č. ${TT.n}</b><span>otázka ${QZ.i+1} z ${QZ.list.length}</span><span id="tClock">⏱ ${tFmt(Date.now()-TT.t0)}</span><button class="btn small ghost" id="tEnd">Ukončiť test</button></div>`);
+ $('#tEnd').onclick=()=>{if(QZ&&QZ.k==='test')qzEnd();};clearInterval(TT.iv);TT.iv=setInterval(()=>{const c=$('#tClock');if(c&&TT)c.textContent='⏱ '+tFmt(Date.now()-TT.t0);},1000);}}return r;};
+const _qzEnd19=qzEnd;qzEnd=function(){const Z=QZ;const r=_qzEnd19();if(Z&&Z.k==='test'&&TT){clearInterval(TT.iv);const ms=Date.now()-TT.t0,pts=Z.score*10,th=TTHEMES[Math.floor((TT.n-1)/10)];
+ P.tests=P.tests||{};const best=P.tests[TT.n];if(!best||pts>best.p||(pts===best.p&&ms<best.ms))P.tests[TT.n]={p:pts,ms};save();
+ $('#qBody').innerHTML=`<div class="tres"><div class="tnum">Test č. ${TT.n}</div><small>${th[1]} ${th[0]} · ${TDN[tDiff(TT.n)]}</small><div class="tpts">${pts} <span>bodov</span></div><p><b>${Z.score} z ${Z.list.length}</b> správne na prvý pokus</p><p>⏱ Čas: <b>${tFmt(ms)}</b></p><p class="thint">Ukáž výsledok učiteľke. Pri rovnakých bodoch vyhráva kratší čas.</p></div>`;
+ say(`Test je hotový. Máš ${pts} bodov.`,'happy');TT=null;}return r;};
+const _qtStart19=qtStart;qtStart=function(){if(QZ&&QZ.k==='test')return;return _qtStart19();};
+const _kidAdapt19=kidAdapt;kidAdapt=function(g){if(QZ&&QZ.k==='test')return;return _kidAdapt19(g);};
+function testsModal(sel){const th=TTHEMES.map((t,i)=>`<div class="tsect">${t[1]} ${t[0]} <small>(${i*10+1} – ${i*10+10})</small></div><div class="tgrid">${Array.from({length:10},(_,j)=>{const n=i*10+j+1,b=P.tests&&P.tests[n];return `<button class="tbtn d${tDiff(n)} ${sel===n?'on':''}" data-tn="${n}">${n}${b?`<small>${b.p} b</small>`:''}</button>`;}).join('')}</div>`).join('');
+ modal(`<h2>Testy pre triedu a skupiny</h2><p class="tinfo">Učiteľ povie číslo testu. Každý si ho otvorí na svojom mobile alebo tablete a všetci dostanú <b>rovnaké otázky v rovnakom poradí</b>. Keď učiteľ povie stop, deti ťuknú <b>Ukončiť test</b> a ukážu body. Pri rovnosti vyhráva kratší čas.</p>
+ <p class="tleg"><span class="d0">ľahký</span> testy 1 – 3 v každej desiatke · <span class="d1">stredný</span> 4 – 7 · <span class="d2">ťažký</span> 8 – 10</p>${th}
+ <div id="tPick"></div><button class="btn ghost" id="mClose">Zavrieť</button>`);$('#mClose').onclick=closeModal;
+ document.querySelectorAll('[data-tn]').forEach(b=>b.onclick=()=>{const n=+b.dataset.tn,t=TTHEMES[Math.floor((n-1)/10)];document.querySelectorAll('[data-tn]').forEach(x=>x.classList.toggle('on',x===b));
+  $('#tPick').innerHTML=`<div class="tpick"><b>Test č. ${n}</b> · ${t[1]} ${t[0]} · ${TDN[tDiff(n)]} · 10 otázok<button class="btn gold" id="tGo">▶ Začať test č. ${n}</button><button class="btn small ghost" id="tKey">🔑 Odpovede pre učiteľa</button></div>`;
+  $('#tGo').onclick=()=>startTest(n);$('#tKey').onclick=()=>testKey(n);$('#tPick').scrollIntoView({behavior:'smooth',block:'nearest'});});}
+function testKey(n){const L=buildTest(n);modal(`<h2>Odpovede: test č. ${n}</h2><ol class="tkey">${L.map(x=>`<li>${esc(x.q)}<br><b>${esc((x.opts.find(o=>String(o[0])===String(x.good))||[,''])[1])}</b></li>`).join('')}</ol><button class="btn ghost" id="mClose">Späť na testy</button>`);$('#mClose').onclick=()=>testsModal(n);}
+/* nové kartičky */
+function moreCards7(){return `<div class="card"><h3>🌍 Objavuj krajiny na glóbuse</h3><p>Otoč zemeguľu, ťukni na krajinu a spoznaj jej vlajku, hlavné mesto a susedov.</p><button class="btn small gold" id="chGlobe">Otvoriť glóbus</button></div>
+ <div class="card"><h3>🏫 Testy pre triedu (1 – 50)</h3><p>Učiteľ zadá číslo testu a celá trieda hrá proti sebe s rovnakými otázkami.</p><button class="btn small" id="chTests">Vybrať test</button></div>
+ <div class="card"><h3>📨 Týždenný prehľad</h3><p>Pošli prehľad pokroku mamine, ockovi alebo učiteľke.</p><button class="btn small" id="chWeek">Poslať prehľad</button></div>`;}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#chGlobe,#chTests,#chWeek');if(!t)return;if(t.id==='chGlobe'){showTab('globe');}if(t.id==='chTests')testsModal();if(t.id==='chWeek')shareWeek();});
+['chTests'].forEach(x=>{SMALL_OK.add(x);});['chGlobe','chTests','chWeek'].forEach(x=>PRE_OK.add(x));SMALL_OK.add('chWeek');
+/* po prihlásení začíname vo Výzvach */
+const _enter19=enter;enter=function(p,first){const r=_enter19(p,first);showTab('chall');return r;};
 const NEAR={"is": {"a": "dk", "km": 280, "t": "Najbližšie je Grónsko a to patrí Dánsku.", "d": ["no", "gb", "ca"]}, "mt": {"a": "it", "km": 80, "t": "Najbližšie je talianska Sicília.", "d": ["tn", "ly", "gr"]}, "bh": {"a": "sa", "km": 25, "t": "S Bahrajnom ju spája aj most cez more.", "d": ["ir", "kw", "ae"]}, "jp": {"a": "ru", "km": 40, "t": "Ruský ostrov Sachalin je od japonského ostrova Hokkaido len kúsok.", "d": ["cn", "ph", "kp"]}, "mv": {"a": "in", "km": 130, "t": "Najbližšie sú indické ostrovy Lakadivy.", "d": ["lk", "om", "mu"]}, "ph": {"a": "my", "km": 40, "t": "Najbližšie má k malajzijskej časti ostrova Borneo.", "d": ["id", "jp", "vn"]}, "sg": {"a": "my", "km": 1, "t": "Singapur a Malajziu spája hrádza s cestou, ktorá meria asi kilometer.", "d": ["id", "th", "bn"]}, "lk": {"a": "in", "km": 30, "t": "Medzi Srí Lankou a Indiou je reťaz plytčín a ostrovčekov, volá sa Adamov most.", "d": ["mv", "bd", "mm"]}, "cv": {"a": "sn", "km": 570, "t": "Kapverdy ležia v Atlantiku neďaleko západného pobrežia Afriky.", "d": ["pt", "ma", "gn"]}, "km": {"a": "fr", "km": 70, "t": "Najbližšie je ostrov Mayotte a ten patrí Francúzsku.", "d": ["za", "ke", "tz"]}, "mg": {"a": "fr", "km": 130, "t": "Pri Madagaskare leží malý ostrov Juan de Nova a ten patrí Francúzsku.", "d": ["za", "tz", "ke"]}, "mu": {"a": "fr", "km": 170, "t": "Najbližšie je ostrov Réunion a ten patrí Francúzsku.", "d": ["sc", "mg", "km"]}, "st": {"a": "gq", "km": 190, "t": "Najbližšie je ostrov Bioko a ten patrí Rovníkovej Guinei.", "d": ["ng", "gh", "ao"]}, "sc": {"a": "fr", "km": 210, "t": "Najbližšie sú malé ostrovy Glorieuses a tie patria Francúzsku.", "d": ["mu", "mg", "ke"]}, "ag": {"a": "gb", "km": 40, "t": "Najbližšie je ostrov Montserrat a ten patrí Spojenému kráľovstvu.", "d": ["dm", "lc", "bb"]}, "bs": {"a": "gb", "km": 50, "t": "Najbližšie sú ostrovy Turks a Caicos a tie patria Spojenému kráľovstvu.", "d": ["jm", "ht", "mx"]}, "bb": {"a": "lc", "km": 150, "t": "Barbados je najvýchodnejší ostrov v Karibiku.", "d": ["tt", "gd", "ve"]}, "dm": {"a": "fr", "km": 30, "t": "Dominika leží medzi francúzskymi ostrovmi Guadeloupe a Martinik.", "d": ["ag", "lc", "bb"]}, "gd": {"a": "vc", "km": 6, "t": "Ostrovy Grenadíny si delí Grenada so Svätým Vincentom.", "d": ["tt", "ve", "bb"]}, "jm": {"a": "us", "km": 130, "t": "Najbližšie je malý ostrov Navassa a ten patrí USA.", "d": ["ht", "mx", "hn"]}, "kn": {"a": "nl", "km": 13, "t": "Najbližšie je ostrov Sint Eustatius a ten patrí Holandsku.", "d": ["ag", "dm", "lc"]}, "lc": {"a": "fr", "km": 35, "t": "Najbližšie je ostrov Martinik a ten patrí Francúzsku.", "d": ["bb", "gd", "tt"]}, "vc": {"a": "gd", "km": 6, "t": "Ostrovy Grenadíny si delí Svätý Vincent s Grenadou.", "d": ["bb", "tt", "dm"]}, "tt": {"a": "ve", "km": 11, "t": "Trinidad od Venezuely oddeľuje len úzky morský prieliv.", "d": ["gd", "gy", "co"]}, "au": {"a": "pg", "km": 5, "t": "Austrálsky ostrov Saibai leží len pár kilometrov od Papuy-Novej Guiney.", "d": ["id", "nz", "fj"]}, "fj": {"a": "fr", "km": 280, "t": "Najbližšie sú ostrovy Wallis a Futuna a tie patria Francúzsku.", "d": ["vu", "ws", "nz"]}, "ki": {"a": "us", "km": 220, "t": "Najbližší je malý atol Palmyra a ten patrí USA.", "d": ["mh", "fj", "ws"]}, "mh": {"a": "ki", "km": 340, "t": "Ostrovy oboch krajín ležia v Tichom oceáne neďaleko rovníka.", "d": ["fm", "pw", "jp"]}, "fm": {"a": "pw", "km": 400, "t": "Oba štáty tvoria stovky malých ostrovov v Tichom oceáne.", "d": ["mh", "ph", "jp"]}, "nr": {"a": "ki", "km": 290, "t": "Najbližšie je kiribatský ostrov Banaba.", "d": ["mh", "sb", "fj"]}, "nz": {"a": "au", "km": 620, "t": "Najbližšie je austrálsky ostrov Macquarie, ďaleko na juhu.", "d": ["fj", "to", "pg"]}, "pw": {"a": "id", "km": 220, "t": "Najbližšie sú indonézske ostrovy.", "d": ["ph", "fm", "jp"]}, "ws": {"a": "us", "km": 70, "t": "Najbližšie je Americká Samoa a tá patrí USA.", "d": ["to", "fj", "nz"]}, "sb": {"a": "pg", "km": 10, "t": "Najbližšie je ostrov Bougainville a ten patrí Papue-Novej Guinei.", "d": ["vu", "au", "fj"]}, "to": {"a": "fr", "km": 250, "t": "Najbližšie sú ostrovy Wallis a Futuna a tie patria Francúzsku.", "d": ["ws", "nz", "vu"]}, "vu": {"a": "sb", "km": 150, "t": "Na juhu je blízko aj Nová Kaledónia, ktorá patrí Francúzsku.", "d": ["fj", "au", "pg"]}, "cy": {"a": "tr", "km": 70, "t": "Na sever od Cypru leží Turecko.", "d": ["gr", "eg", "il"]}};
 /* ---------- trest za zlú odpoveď ---------- */
 const PENALTY=2;
