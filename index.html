@@ -2088,7 +2088,7 @@ function breakTime(){if(document.getElementById('brk'))return;save();stopVoice()
  say('Dnes sme sa naučili veľa nového! Dáme si prestávku pre oči a uvidíme sa zajtra.','happy');$('#brkMore').onclick=()=>parentGate(()=>{P.extra={d:today(),s:((P.extra&&P.extra.d===today())?P.extra.s:0)+900};save();const b=$('#brk');if(b)b.remove();},'Predĺženie hrania.');}
 
 /* ===== 5. Nahlásiť chybu v otázke ===== */
-const REPORT_MAIL='';
+const REPORT_MAIL='hlavickahra@gmail.com';
 const _qzNext21b=qzNext;qzNext=function(){const r=_qzNext21b();const Z=QZ;if(REPORT_MAIL&&Z&&Z.list[Z.i]&&Z.k!=='test'){const b=$('#qBody');if(b&&!b.querySelector('.repbtn'))b.insertAdjacentHTML('beforeend',`<button class="repbtn" id="repBtn">⚠️ Našiel som chybu v otázke</button>`);const x=Z.list[Z.i];
  $('#repBtn').onclick=()=>{const good=(x.opts.find(o=>String(o[0])===String(x.good))||[,x.good])[1];const body=`Dobrý deň,\n\nv hre Hlavička je podľa mňa chyba v tejto otázke:\n\nHra: ${MODES[Z.k]?MODES[Z.k].t:Z.k}\nOtázka: ${x.q}\nMožnosti: ${x.opts.map(o=>o[1]).join(' / ')}\nSprávna podľa hry: ${good}\nVysvetlenie: ${x.after||''}\n\nČo je podľa mňa zle:\n\n`;
   location.href=`mailto:${REPORT_MAIL}?subject=${encodeURIComponent('Hlavička – chyba v otázke')}&body=${encodeURIComponent(body)}`;};}return r;};
