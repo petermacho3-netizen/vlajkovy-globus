@@ -2,3 +2,4 @@ qrcode.js – QR Code Generator for JavaScript, (c) 2009 Kazuhiko Arase, MIT Lic
 jsQR.js – jsQR, (c) Cosmo Wolfe, Apache License 2.0, https://github.com/cozmo/jsQR
 d3.min.js – D3, (c) Mike Bostock, ISC License
 topojson-client.min.js – TopoJSON Client, (c) Mike Bostock, ISC License
+chess.js – (c) 2022 Jeff Hlywa, BSD 2-Clause License, https://github.com/jhlywa/chess.js
