@@ -1,4 +1,4 @@
-const V='vg-20';
+const V='vg-23';
 const CORE=['./','index.html','manifest.webmanifest','vendor/d3.min.js','vendor/topojson-client.min.js','data/countries.json','data/flags.json','data/world-50m.json','data/world-110m.json','data/audio.json','data/credits.json','data/landmarks.json','data/people.json','icons/icon-192.png','icons/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});

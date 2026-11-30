@@ -295,6 +295,21 @@ body.classmode #qBody h2{font-size:clamp(26px,3.4vw,46px)}body.classmode #qBody 
 .d0{background:#C7F0D2!important;color:#14532D!important}.d1{background:#FFE8A3!important;color:#713F12!important}.d2{background:#FFC9C9!important;color:#7F1D1D!important}.tbtn.on{outline:3px solid var(--gold)}
 .tpick{display:flex;flex-direction:column;gap:8px;width:100%;padding:10px;border-radius:16px;background:var(--panel)}.tkey{text-align:left;padding-left:20px;font-size:14px}.tkey li{margin-bottom:6px}
 .sexp{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.sexp .chipb{padding:10px}
+.tqr{width:190px;background:#fff;padding:6px;border-radius:12px;margin-top:6px}.tqr svg{width:100%;height:auto;display:block}
+.scanbox video{width:100%;max-height:44vh;border-radius:14px;background:#000}.scok{font-weight:800;font-size:18px}.board{text-align:left;padding:0;margin:0;list-style:none;width:100%}.board li{display:grid;grid-template-columns:30px 1fr auto auto auto;gap:8px;padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.3);font-size:14px}.bpos{font-weight:900}
+.cpath{grid-column:1/-1;background:var(--panel);border-radius:20px;border:var(--bw) solid var(--line);padding:8px;text-align:center}.cpath svg{width:100%;max-width:420px;display:block;margin:0 auto}.cpath .pl{fill:none;stroke:var(--line);stroke-width:6;stroke-dasharray:2 12;stroke-linecap:round}
+.pn{cursor:pointer}.pn circle{fill:var(--bg);stroke:var(--line);stroke-width:4}.pn.done circle{fill:var(--gold)}.pn.boss.open circle{fill:#C77DFF}.pn.boss.done circle{fill:var(--gold)}.pi{font-weight:900;font-size:20px;fill:var(--ink)}.pt{font-size:13px;font-weight:800;fill:var(--ink)}.ps{font-size:13px;fill:#E0A800}.pb{font-size:26px}
+.limitbox{background:var(--panel);border-radius:14px;padding:10px;margin-bottom:10px}.limitbox p{margin:4px 0}
+#brk{position:fixed;inset:0;z-index:60;background:rgba(5,8,25,.88);display:flex;align-items:center;justify-content:center;padding:20px}.brkbox{background:var(--bg);color:var(--ink);border-radius:26px;padding:22px;max-width:420px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}.brkbox .guide{width:120px}
+.repbtn{display:block;margin:14px auto 0;background:none;border:none;color:var(--ink);opacity:.55;font-size:13px;text-decoration:underline;cursor:pointer}
+.story{background:var(--panel);border-radius:18px;padding:12px 14px;text-align:left}.story p{margin:6px 0 0;font-size:18px;line-height:1.5}
+.myflag{width:100%;max-width:300px;display:block;margin:0 auto;border-radius:6px}.myflags{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:8px 0}.myflags figure{margin:0;text-align:center;font-size:13px;font-weight:700}
+.bdrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;width:100%}.bdrow select{font-size:16px;padding:6px;border-radius:10px}
+.tguide{text-align:left;font-size:14px;line-height:1.5}.tguide h3{margin:12px 0 4px;font-size:16px}.tguide ol{padding-left:20px;margin:4px 0}.tguide .sm{opacity:.7;font-size:12px}
+body.bigtext{font-size:118%}body.bigtext .opt{font-size:20px}body.bigtext .qhead h2{font-size:26px}body.bigtext .tx{font-size:18px}body.bigtext .story p{font-size:21px}
+body.easyread,body.easyread button,body.easyread input{font-family:Verdana,Tahoma,"Trebuchet MS",sans-serif!important;letter-spacing:.06em;word-spacing:.16em}body.easyread p,body.easyread .story p,body.easyread .tx{line-height:1.7}body.easyread .opt{text-transform:none}
+.msvg{width:100%;max-width:110px;height:auto;display:inline-block}.opts.big .opt .msvg{max-height:80px}.kidcnt .msvg{width:52px}
+.pigbar{display:flex;align-items:center;gap:8px;background:var(--panel);border-radius:14px;padding:8px 12px;font-weight:800}.pigbar .cbar{flex:1;height:14px}
 /* modal */
 #modal{position:fixed;inset:0;z-index:40;background:rgba(5,8,25,.72);display:flex;align-items:center;justify-content:center;padding:16px}
 #modal .box{width:100%;max-width:460px;max-height:92vh;overflow:auto;background:var(--bg);color:var(--ink);border-radius:26px;padding:20px;border:var(--bw) solid var(--line);display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center;animation:pop .35s}
@@ -587,7 +602,7 @@ try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}};
 let P=null; // aktuálny hráč
 const DEFAULT_ITEM={robot:null,fox:'scarf',penguin:'goggles'};
-function newPlayer(name,guide){const d=DEFAULT_ITEM[guide];const p={id:Date.now().toString(36),name,guide,age:(typeof newAge!=='undefined'?newAge:'k'),y:(typeof newYears!=='undefined'?newYears:8),ySet:Date.now(),timer:!(typeof newYears!=='undefined'&&newYears<=6),coins:30,xp:0,done:{},items:['scarf','goggles'],worn:{},muted:false};
+function newPlayer(name,guide){const d=DEFAULT_ITEM[guide];const p={id:Date.now().toString(36),name,guide,age:(typeof newAge!=='undefined'?newAge:'k'),y:(typeof newYears!=='undefined'?newYears:8),ySet:Date.now(),timer:!(typeof newYears!=='undefined'&&newYears<=6),limit:(typeof newYears!=='undefined'&&newYears<=3)?20:0,coins:30,xp:0,done:{},items:['scarf','goggles'],worn:{},muted:false};
  if(d)p.worn[itemById(d).slot]=d;store.players.push(p);return p;}
 
 /* ---------- reč a bublina ---------- */
@@ -1119,7 +1134,7 @@ function moreCards(){const day=adventDay();return `<div class="sect wide">Každ�
  <div class="card mcard"><div class="mrow"><div class="chesticon">${chestReady()?'🎁':'✅'}</div><div><h3>Denná truhlica</h3><p>${chestReady()?'Raz za deň ťa čaká prekvapenie. Otvor ju!':'Dnes si ju už otvoril. Zajtra bude nová.'}</p></div></div><button class="btn small ${chestReady()?'gold':'ghost'}" id="chChest" ${chestReady()?'':'disabled'}>Otvoriť truhlicu</button></div>
  <div class="card mcard advcard"><div class="mrow"><div class="chesticon">🎄</div><div><h3>Adventný kalendár</h3><p>Vianoce po svete: každý deň od 1. do 24. decembra jedna krajina. ${day?'Dnes je otvorené okienko '+Math.min(day,24)+'.':'Otvorí sa 1. decembra.'}</p></div></div><button class="btn small gold" id="chAdv">Otvoriť kalendár</button></div>
  ${storyCard()}
- <div class="sect wide">Mini-hry</div>${moreCards2()}${moreCards3()}${moreCards4()}${typeof moreCards5==='function'?moreCards5():''}${typeof moreCards6==='function'?moreCards6():''}${typeof moreCards7==='function'?moreCards7():''}
+ <div class="sect wide">Mini-hry</div>${moreCards2()}${moreCards3()}${moreCards4()}${typeof moreCards5==='function'?moreCards5():''}${typeof moreCards6==='function'?moreCards6():''}${typeof moreCards7==='function'?moreCards7():''}${typeof moreCards8==='function'?moreCards8():''}${typeof moreCards9==='function'?moreCards9():''}${typeof moreCards10==='function'?moreCards10():''}
  <div class="card"><h3>Pexeso vlajok</h3><p>Nájdi dvojice vlajka a názov krajiny. ${P.mem?'Rekord: '+P.mem+' ťahov.':''}</p><button class="btn small" id="chMem">Hrať pexeso</button></div>
  <div class="card"><h3>Vlajkový šprint</h3><p>Koľko vlajok stihneš za 60 sekúnd? ${P.spr?'Rekord: '+P.spr+'.':''}</p><button class="btn small" id="chSpr">Štart!</button></div>
  <div class="card"><h3>Puzzle mapy</h3><p>Ťukaj na mape svetadielu, kde leží krajina, a mapa sa vyfarbí.</p><button class="btn small" id="chPz">Skladať mapu</button></div>
@@ -1745,14 +1760,14 @@ function moreCards6(){return `<div class="card"><h3>Ako čítať tabuľku prvkov
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#chPT'))startPT();});
 SKMAP.pt='veda';CATS.forEach(c=>{if(c[0]==='vesmir'){c[3].push('m:pt','chPT');const f=c[4];c[4]=()=>{const [a,b,p]=f();return[a+okCount('pt'),b+ELS.length,p];};}});
 /* ---------- vek v rokoch (3 – 15+), hra sa prispôsobí sama ---------- */
-const YLAB=y=>y<=5?'Škôlkar':y<=7?'Prvák':y<=10?'Objaviteľ':'Veľký objaviteľ';
+const YLAB=y=>y<=2?'Najmenší objaviteľ':y<=5?'Škôlkar':y<=7?'Prvák':y<=10?'Objaviteľ':'Veľký objaviteľ';
 function ageY(p){p=p||P;if(!p)return 9;if(p.y==null){p.y={m:7,k:9,v:12}[p.age||'k'];p.ySet=Date.now();}
  const add=Math.floor((Date.now()-(p.ySet||Date.now()))/(365.25*864e5));return Math.min(18,p.y+add);}
 function syncAge(p){p=p||P;if(!p)return;const y=ageY(p);p.age=y<=7?'m':y<=10?'k':'v';}
-function setYears(y){P.y=y;P.ySet=Date.now();syncAge();if(y<=6)P.timer=false;save();}
+function setYears(y){P.y=y;P.ySet=Date.now();syncAge();if(y<=6)P.timer=false;if(y<=3&&P.limit===undefined)P.limit=20;save();}
 const _enter=enter;enter=function(p,first){if(p){const fresh=p.y==null&&typeof newYears!=='undefined'&&first;if(fresh){p.y=newYears;p.ySet=Date.now();if(newYears<=6)p.timer=false;}syncAge(p);}return _enter(p,first);};
 let newYears=8;
-function yearsPicker(cur,attr){return `<div class="yrs">${[3,4,5,6,7,8,9,10,11,12,13,14,15].map(y=>`<button type="button" class="chipb ${cur===y?'on':''}" ${attr}="${y}"><b>${y===15?'15+':y}</b></button>`).join('')}</div>`;}
+function yearsPicker(cur,attr){return `<div class="yrs">${[2,3,4,5,6,7,8,9,10,11,12,13,14,15].map(y=>`<button type="button" class="chipb ${cur===y?'on':''}" ${attr}="${y}"><b>${y===15?'15+':y}</b></button>`).join('')}</div>`;}
 function initNewAge(){const box=$('#newAge');if(!box)return;box.outerHTML=`<div id="newAge">${yearsPicker(newYears,'data-ny')}</div>`;
  document.querySelectorAll('[data-ny]').forEach(b=>b.onclick=()=>{newYears=+b.dataset.ny;newAge=newYears<=7?'m':newYears<=10?'k':'v';document.querySelectorAll('[data-ny]').forEach(x=>x.classList.toggle('on',x===b));});newAge='k';}
 initNewAge();
@@ -1760,7 +1775,7 @@ ageSettings=function(){const y=ageY();modal(`<h2>Koľko máš rokov?</h2><p styl
  <div class="ageinfo">${ageInfo(y)}</div>
  <label class="tgl"><input type="checkbox" id="tmOn" ${P.timer===false?'':'checked'}> Časovač pri otázkach (${timerSec()} s na otázku)</label><button class="btn gold" id="mOk">Hotovo</button>`);
  document.querySelectorAll('[data-yy]').forEach(b=>b.onclick=()=>{setYears(+b.dataset.yy);ageSettings();});$('#tmOn').onchange=e=>{P.timer=e.target.checked;save();};$('#mOk').onclick=()=>{closeModal();renderChall();};};
-function ageInfo(y){if(y<=4)return '<b>3 – 4 roky (škôlkar):</b> obrázky namiesto písmen, sprievodca všetko prečíta, len 3 možnosti, bez časovača. Hry: obrázky, farby, tvary, počítanie do 5, zvuky, pexeso a puzzle.';
+function ageInfo(y){if(y<=2)return '<b>2 roky (najmenší objaviteľ):</b> len 2 veľké obrázky na výber, sprievodca všetko prečíta, bez časovača. Hrajte sa spolu s dieťaťom a krátko, odporúčame najviac 20 minút denne.';if(y<=4)return '<b>3 – 4 roky (škôlkar):</b> obrázky namiesto písmen, sprievodca všetko prečíta, len 3 možnosti, bez časovača. Hry: obrázky, farby, tvary, počítanie do 5, zvuky, pexeso a puzzle.';
  if(y<=5)return '<b>5 rokov (predškolák):</b> obrázky, 4 možnosti, odpovede si môže dať prečítať 🔊, počítanie do 10, bez časovača. K hrám pre najmenších pribudnú vlajky, mapa a zvieratá sveta.';
  if(y<=7)return '<b>6 – 7 rokov (1. ročník):</b> všetky hry v najľahšej verzii, odpovede si môže dať prečítať 🔊, časovač je vypnutý.';
  if(y<=10)return '<b>8 – 10 rokov (3. – 4. ročník):</b> stredná náročnosť, časovač 40 sekúnd.';return '<b>11 a viac (2. stupeň):</b> najťažšie otázky a podobné odpovede, časovač 25 sekúnd.';}
@@ -1769,14 +1784,14 @@ moreCards2=function(){const y=ageY();return `<div class="card mcard"><div class=
 /* ---------- menej možností a čítanie odpovedí pre najmenších ---------- */
 function speakShort(t){try{if(!P||P.muted||!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(t);u.lang='sk-SK';const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('sk'));if(v)u.voice=v;u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 function kidAdapt(good){const y=ageY(),bs=[...document.querySelectorAll('#qBody .opts .opt')];if(!bs.length)return;
- if(y<=4&&bs.length>3&&!bs.some(b=>b.dataset.lock)){const w=shuffle(bs.filter(b=>b.dataset.k!==String(good)));w.slice(0,bs.length-3).forEach(b=>b.remove());}
+ const mx=y<=2?2:3;if(y<=4&&bs.length>mx&&!bs.some(b=>b.dataset.lock)){const w=shuffle(bs.filter(b=>b.dataset.k!==String(good)));w.slice(0,bs.length-mx).forEach(b=>b.remove());}
  if(y<=7)document.querySelectorAll('#qBody .opts .opt').forEach(b=>{const t=b.innerText.trim();if(!t||/^\p{Extended_Pictographic}/u.test(t)||b.querySelector('.ospk'))return;b.insertAdjacentHTML('beforeend',`<span class="ospk" role="button" aria-label="Prečítaj">🔊</span>`);
   b.querySelector('.ospk').addEventListener('click',e=>{e.stopPropagation();e.preventDefault();speakShort(t.replace(/^[A-D]\s*/,''));},true);});}
 const _qzNext17=qzNext;qzNext=function(){const r=_qzNext17();const x=QZ&&QZ.list[QZ.i];if(x){kidAdapt(x.good);if(x.big)document.querySelector('#qBody .opts')?.classList.add('big');}return r;};
 const _bindChoice17=bindChoice;bindChoice=function(good,ok,base){if(!(Q&&Q.mode==='class'))kidAdapt(good);return _bindChoice17(good,ok,base);};
 
 /* ---------- hry pre najmenších (3 – 6 rokov) ---------- */
-const nOpt=()=>ageY()<=4?3:4;
+const nOpt=()=>ageY()<=2?2:ageY()<=4?3:4;
 const PLUR=new Set(['hranolky','cestoviny','ponožky','rukavice','nohavice','okuliare','šaty','dvojčatá','rodičia','nožnice']);
 const KPIC=()=>VOC.filter(v=>[0,1,7,8,12,13].includes(v[4])&&!v[0].includes(' ')&&v[0]!=='hrozno');
 function picItem(v){const pool=KPIC().filter(x=>x!==v&&x[1]!==v[1]);const w=sample(pool,nOpt()-1);
@@ -1786,7 +1801,7 @@ function colItem(c){const w=sample(KCOL.filter(x=>x!==c),nOpt()-1);return{id:'c'
 const KSHP=[['⚫','kruh'],['⬛','štvorec'],['🔺','trojuholník'],['⭐','hviezda'],['❤️','srdce'],['🔷','kosoštvorec']];
 function shpItem(s){const w=sample(KSHP.filter(x=>x!==s),nOpt()-1);return{id:'s'+s[1],q:`Kde je ${s[1]}?`,media:`<div class="kidq">🔍</div>`,opts:shuffle([s].concat(w)).map(x=>[x[1],x[0]]),good:s[1],after:`Áno, to je ${s[1]}.`,big:1,lab:s[1]};}
 const KCNT=[['🍎','jabĺčok'],['⭐','hviezdičiek'],['🐞','lienok'],['🎈','balónov'],['🐟','rybičiek'],['🚗','autíčok'],['🌸','kvietkov'],['🐣','kuriatok']];
-function cntItem(){const y=ageY(),max=y<=4?5:10,n=rndi(1,max),e=pick(KCNT);const s=new Set([n]);while(s.size<nOpt()){const v=rndi(1,max);s.add(v);}
+function cntItem(){const y=ageY(),max=y<=2?3:y<=4?5:10,n=rndi(1,max),e=pick(KCNT);const s=new Set([n]);while(s.size<nOpt()){const v=rndi(1,max);s.add(v);}
  return{id:'n',q:`Koľko je tu ${e[1]}?`,media:`<div class="kidcnt">${Array(n).fill(e[0]).join(' ')}</div>`,opts:shuffle([...s]).map(v=>[String(v),String(v)]),good:String(n),after:`Správne, je ich ${n}.`,big:1,lab:'počítanie'};}
 const KSZ=[['🐜','mravec'],['🐭','myš'],['🐱','mačka'],['🐶','pes'],['🐴','kôň'],['🐘','slon'],['🐋','veľryba']];
 function szItem(){const big=Math.random()<.5,pk=sample(KSZ,nOpt()),g=pk.reduce((a,b)=>(KSZ.indexOf(b)>KSZ.indexOf(a))===big?b:a);
@@ -1963,8 +1978,8 @@ const _qtStart19=qtStart;qtStart=function(){if(QZ&&QZ.k==='test')return;return _
 const _kidAdapt19=kidAdapt;kidAdapt=function(g){if(QZ&&QZ.k==='test')return;return _kidAdapt19(g);};
 function testsModal(sel){const th=TTHEMES.map((t,i)=>`<div class="tsect">${t[1]} ${t[0]} <small>(${i*10+1} – ${i*10+10})</small></div><div class="tgrid">${Array.from({length:10},(_,j)=>{const n=i*10+j+1,b=P.tests&&P.tests[n];return `<button class="tbtn d${tDiff(n)} ${sel===n?'on':''}" data-tn="${n}">${n}${b?`<small>${b.p} b</small>`:''}</button>`;}).join('')}</div>`).join('');
  modal(`<h2>Testy pre triedu a skupiny</h2><p class="tinfo">Učiteľ povie číslo testu. Každý si ho otvorí na svojom mobile alebo tablete a všetci dostanú <b>rovnaké otázky v rovnakom poradí</b>. Keď učiteľ povie stop, deti ťuknú <b>Ukončiť test</b> a ukážu body. Pri rovnosti vyhráva kratší čas.</p>
- <p class="tleg"><span class="d0">ľahký</span> testy 1 – 3 v každej desiatke · <span class="d1">stredný</span> 4 – 7 · <span class="d2">ťažký</span> 8 – 10</p>${th}
- <div id="tPick"></div><button class="btn ghost" id="mClose">Zavrieť</button>`);$('#mClose').onclick=closeModal;
+ <p class="tleg"><span class="d0">ľahký</span> testy 1 – 3 v každej desiatke · <span class="d1">stredný</span> 4 – 7 · <span class="d2">ťažký</span> 8 – 10</p><div class="trow"><button class="btn small gold" id="tScan">📷 Učiteľ: zbierať výsledky cez QR</button><button class="btn small ghost" id="tHow">📘 Ako hrať v triede</button></div>${th}
+ <div id="tPick"></div><button class="btn ghost" id="mClose">Zavrieť</button>`);$('#mClose').onclick=closeModal;$('#tScan').onclick=()=>scanStart();$('#tHow').onclick=()=>typeof teacherGuide==='function'&&teacherGuide();
  document.querySelectorAll('[data-tn]').forEach(b=>b.onclick=()=>{const n=+b.dataset.tn,t=TTHEMES[Math.floor((n-1)/10)];document.querySelectorAll('[data-tn]').forEach(x=>x.classList.toggle('on',x===b));
   $('#tPick').innerHTML=`<div class="tpick"><b>Test č. ${n}</b> · ${t[1]} ${t[0]} · ${TDN[tDiff(n)]} · 10 otázok<button class="btn gold" id="tGo">▶ Začať test č. ${n}</button><button class="btn small ghost" id="tKey">🔑 Odpovede pre učiteľa</button></div>`;
   $('#tGo').onclick=()=>startTest(n);$('#tKey').onclick=()=>testKey(n);$('#tPick').scrollIntoView({behavior:'smooth',block:'nearest'});});}
@@ -1984,7 +1999,7 @@ const GENF=[['Obišiel si','Obišla si'],['si trafil','si trafila'],['si vyfarbi
 function genderize(t){if(!P||P.sex!=='f'||typeof t!=='string')return t;for(const [m,f] of GENF)t=t.split(m).join(f);return t;}
 const _say20=say;say=function(t,m){return _say20(genderize(t),m);};
 const _YLAB=YLAB;
-function ylab(y){const m=_YLAB(y);if(!P||P.sex!=='f')return m;return {'Škôlkar':'Škôlkarka','Prvák':'Prváčka','Objaviteľ':'Objaviteľka','Veľký objaviteľ':'Veľká objaviteľka'}[m]||m;}
+function ylab(y){const m=_YLAB(y);if(!P||P.sex!=='f')return m;return {'Najmenší objaviteľ':'Najmenšia objaviteľka','Škôlkar':'Škôlkarka','Prvák':'Prváčka','Objaviteľ':'Objaviteľka','Veľký objaviteľ':'Veľká objaviteľka'}[m]||m;}
 const _mc2=moreCards2;moreCards2=function(){return _mc2().replace(_YLAB(ageY()),ylab(ageY()));};
 let newSex='m';
 function sexPicker(cur,attr){return `<div class="sexp"><button type="button" class="chipb ${cur!=='f'?'on':''}" ${attr}="m"><b>👦 Chlapec</b></button><button type="button" class="chipb ${cur==='f'?'on':''}" ${attr}="f"><b>👧 Dievča</b></button></div>`;}
@@ -1993,6 +2008,372 @@ function sexPicker(cur,attr){return `<div class="sexp"><button type="button" cla
 const _np20=newPlayer;newPlayer=function(name,guide){const p=_np20(name,guide);p.sex=newSex;return p;};
 const _ageSet20=ageSettings;ageSettings=function(){_ageSet20();const h=document.querySelector('#mbox h2');if(h){h.textContent='Kto si a koľko máš rokov?';}if(h)h.insertAdjacentHTML('afterend',sexPicker(P.sex,'data-sx'));
  document.querySelectorAll('[data-sx]').forEach(b=>b.onclick=()=>{P.sex=b.dataset.sx;save();refreshTop();ageSettings();});};
+/* ===== 1. Opakovačka s rozostupmi ===== */
+const REVD=[1,3,7],DAY=864e5;
+const dayN=()=>Math.floor(Date.now()/DAY);
+function revKey(k,x){return k+'|'+x.q+'|'+x.good;}
+function revAdd(k,x){if(!P||['test','rev'].includes(k)||!x||!x.opts)return;P.rev=P.rev||[];const key=revKey(k,x);let r=P.rev.find(z=>z.key===key);
+ const snap={q:x.q,media:x.media||'',opts:x.opts,good:x.good,after:x.after||'',snd:x.snd,big:x.big,fw:x.fw,lg:x.lg,lab:x.lab,id:x.id};
+ if(r){r.step=0;r.due=dayN()+1;r.s=snap;}else{P.rev.push({key,k,s:snap,step:0,due:dayN()+1});if(P.rev.length>80)P.rev.shift();}save();}
+function revDue(){return (P&&P.rev||[]).filter(r=>r.due<=dayN());}
+MODES.rev={t:'Opakovačka',d:'',n:()=>revDue().length,items:()=>shuffle(revDue()).slice(0,10).map(r=>Object.assign({},r.s,{opts:shuffle(r.s.opts),revKey:r.key,id:r.s.id||'r'})),ok:()=>false};
+function revResult(key,ok){const r=(P.rev||[]).find(z=>z.key===key);if(!r)return;if(ok){r.step++;if(r.step>=REVD.length)P.rev=P.rev.filter(z=>z!==r);else r.due=dayN()+REVD[r.step];}else{r.step=0;r.due=dayN()+1;}save();}
+const _qzNext21=qzNext;qzNext=function(){const Z=QZ;if(Z&&Z.i>=0&&Z.list[Z.i]&&Z.lsR!==undefined){const x=Z.list[Z.i],ok=Z.score>Z.lsR;if(Z.k==='rev')revResult(x.revKey,ok);else if(!ok)revAdd(Z.k,x);}if(Z)Z.lsR=Z.score;return _qzNext21();};
+const _qzEnd21=qzEnd;qzEnd=function(){const Z=QZ;if(Z&&Z.i<Z.list.length&&Z.list[Z.i]&&Z.lsR!==undefined){const x=Z.list[Z.i],ok=Z.score>Z.lsR;if(Z.k==='rev')revResult(x.revKey,ok);else if(!ok&&Z.k!=='test')revAdd(Z.k,x);Z.lsR=Z.score;}return _qzEnd21();};
+function moreCards8(){const n=revDue().length,all=(P.rev||[]).length;return `<div class="card"><h3>🔁 Opakovačka</h3><p>${n?`Na dnes máš <b>${n}</b> ${plural(n,['otázku','otázky','otázok'])} na zopakovanie. Čo zopakuješ o 1, 3 a 7 dní, to si zapamätáš navždy!`:all?`Dnes nemáš čo opakovať. Ďalšie otázky prídu zajtra (${all} čaká).`:`Otázky, ktoré pomýliš, sa ti sem vrátia o 1, 3 a 7 dní, aby si si ich zapamätal${P.sex==='f'?'a':''}.`}</p><button class="btn small ${n?'gold':'ghost'}" id="chRev" ${n?'':'disabled'}>Opakovať</button></div>`;}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#chRev')&&revDue().length)startQuiz('rev');});
+CATS.forEach(c=>{if(c[0]==='den')c[3].unshift('chRev');});SMALL_OK.add('chRev');PRE_OK.add('chRev');
+
+/* ===== 2. Výsledky testov cez QR kód ===== */
+function loadScript(src){return new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`)){ok();return;}const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s);});}
+async function qrSVG(text){await loadScript('vendor/qrcode.js');qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:6,margin:2,scalable:true});}
+const _qzEnd21b=qzEnd;qzEnd=function(){const Z=QZ,t=TT?{n:TT.n,t0:TT.t0}:null;const r=_qzEnd21b();if(Z&&Z.k==='test'&&t){const ms=Date.now()-t.t0,pay=`HLV1;${t.n};${Z.score*10};${Z.score};${ms};${(P.name||'').replace(/;/g,',').slice(0,20)}`;
+ const box=document.querySelector('#qBody .tres');if(box){box.insertAdjacentHTML('beforeend','<div class="tqr" id="tQR">…</div><small>Učiteľka si môže výsledok naskenovať.</small>');qrSVG(pay).then(s=>{const q=$('#tQR');if(q)q.innerHTML=s;}).catch(()=>{const q=$('#tQR');if(q)q.remove();});}}return r;};
+let SCAN=null;
+function clsList(){store.cls=store.cls||[];return store.cls;}
+function clsBoard(){const L=clsList().slice().sort((a,b)=>b.p-a.p||a.ms-b.ms);return L.length?`<ol class="board">${L.map((r,i)=>`<li><span class="bpos">${i+1}.</span><b>${esc(r.m)}</b><span>test ${r.n}</span><span>${r.p} b</span><span>${tFmt(r.ms)}</span></li>`).join('')}</ol>`:'<p>Zatiaľ nikto. Namierte kameru na QR kód na mobile dieťaťa.</p>';}
+async function scanStart(){modal(`<h2>📷 Zbieranie výsledkov</h2><p class="tinfo">Namierte kameru na QR kód, ktorý dieťaťu ukáže hra po teste. Výsledky sa ukladajú len v tomto zariadení.</p><div class="scanbox"><video id="scV" playsinline muted></video><canvas id="scC" hidden></canvas></div><div id="scMsg"></div><div id="scB">${clsBoard()}</div>
+ <div class="trow"><button class="btn small" id="scDip">🖨️ Diplomy a výsledky na tlač</button><button class="btn small ghost" id="scClr">Vymazať zoznam</button></div><button class="btn ghost" id="mClose">Hotovo</button>`);
+ $('#mClose').onclick=()=>{scanStop();closeModal();};$('#scClr').onclick=()=>{if(confirmGate()){store.cls=[];saveStore();$('#scB').innerHTML=clsBoard();}};$('#scDip').onclick=()=>printClass();
+ try{await loadScript('vendor/jsQR.js');const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});const v=$('#scV');v.srcObject=st;await v.play();SCAN={st,iv:setInterval(scanTick,350)};}
+ catch(e){$('#scMsg').innerHTML='<p>Kameru sa nepodarilo zapnúť. Povoľte prístup ku kamere v prehliadači.</p>';}}
+function confirmGate(){return true;}
+function saveStore(){try{save();}catch(e){}}
+function scanTick(){const v=$('#scV'),c=$('#scC');if(!v||!c||!v.videoWidth){if(!v)scanStop();return;}c.width=v.videoWidth;c.height=v.videoHeight;const g=c.getContext('2d');g.drawImage(v,0,0);const im=g.getImageData(0,0,c.width,c.height);const q=jsQR(im.data,im.width,im.height);
+ if(q&&q.data&&q.data.startsWith('HLV1;')){const [,n,p,s,ms,...nm]=q.data.split(';');const r={n:+n,p:+p,s:+s,ms:+ms,m:nm.join(';')||'?'};const L=clsList(),i=L.findIndex(x=>x.m===r.m&&x.n===r.n);if(i>=0)L[i]=r;else{L.push(r);try{navigator.vibrate&&navigator.vibrate(80);}catch(e){}}saveStore();
+  $('#scMsg').innerHTML=`<p class="scok">✅ ${esc(r.m)}: ${r.p} bodov</p>`;$('#scB').innerHTML=clsBoard();}}
+function scanStop(){if(SCAN){clearInterval(SCAN.iv);SCAN.st.getTracks().forEach(t=>t.stop());SCAN=null;}}
+function printWin(title,body){const w=window.open('','_blank');if(!w){say('Prehliadač zablokoval nové okno. Povoľte vyskakovacie okná.','sad');return;}
+ w.document.write(`<!DOCTYPE html><html lang="sk"><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font-family:Arial,Helvetica,sans-serif;margin:18mm;color:#111}h1{font-size:22pt;margin:0 0 6mm}h2{font-size:15pt}ol{font-size:12pt;line-height:1.5}.q{margin-bottom:5mm;page-break-inside:avoid}.o{display:inline-block;margin:1mm 6mm 0 0}.flag{height:22mm;border:1px solid #999;display:block;margin:2mm 0}.pg{page-break-after:always}.dip{border:6px double #1e40af;padding:14mm;text-align:center;page-break-after:always;min-height:230mm;box-sizing:border-box}.dip h1{font-size:34pt;color:#1e40af}.dip .n{font-size:28pt;font-weight:bold;margin:12mm 0}.sm{color:#555;font-size:10pt}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:2mm;text-align:left}</style></head><body>${body}<p class="sm">© 2026 Ing. Peter Macho · Hlavička – objav svet · hlavickahra.sk</p><script>setTimeout(()=>print(),400)<\/script><script>
+/* anonymne pocitadlo navstev GoatCounter: bez cookies a bez osobnych udajov */
+window.goatcounter={no_onload:location.hostname!=='hlavickahra.sk'};
+(function(){function ev(n){try{if(location.hostname==='hlavickahra.sk'&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:n,title:n,event:true});}catch(e){}}
+window.gcEvent=ev;
+window.addEventListener('load',function(){if(window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone)setTimeout(function(){ev('spustene-z-plochy')},1500);});
+window.addEventListener('appinstalled',function(){ev('instalacia-na-plochu')});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#pstart,#duoBtn,[data-mode],#chTour,#chAdv,#chChest,#chMem,#chSpr,#chPz,#chSk,#chStory,#chLm,#chPp,#chDaily,#chFind,#chDuel,#chCls');if(!b)return;var m={pstart:'hra-start',duoBtn:'hra-pre-dvoch'};ev('klik-'+(m[b.id]||b.id||('rezim-'+b.dataset.mode)));},true);
+})();
+</script>
+<script data-goatcounter="https://hlavicka.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+</body></html>`);w.document.close();}
+function printClass(){const L=clsList().slice().sort((a,b)=>b.p-a.p||a.ms-b.ms);if(!L.length)return;
+ printWin('Výsledky triedy',`<h1>Výsledky triedy</h1><table><tr><th>Poradie</th><th>Meno</th><th>Test</th><th>Body</th><th>Čas</th></tr>${L.map((r,i)=>`<tr><td>${i+1}.</td><td>${esc(r.m)}</td><td>${r.n}</td><td>${r.p}</td><td>${tFmt(r.ms)}</td></tr>`).join('')}</table><div class="pg"></div>`+
+ L.map((r,i)=>`<div class="dip"><h1>DIPLOM</h1><p>za účasť v teste Hlavička č. ${r.n}</p><div class="n">${esc(r.m)}</div><p style="font-size:16pt">${i+1}. miesto · ${r.p} bodov · čas ${tFmt(r.ms)}</p><p style="margin-top:30mm">Gratulujeme a tešíme sa na ďalšie objavovanie sveta!</p><p style="margin-top:25mm">.................................<br>podpis učiteľa</p></div>`).join(''));}
+
+/* ===== 3. Cestička pokroku v kategórii ===== */
+function catModes(cat){const c=CATS.find(x=>x[0]===cat);return c?c[3].filter(id=>id.startsWith('m:')).map(id=>id.slice(2)).filter(k=>MODES[k]&&MODES[k].ok()&&(typeof cardOk!=='function'||[...document.querySelectorAll('#tab-chall [data-mode="'+k+'"]')].length)):[];}
+const starOf=k=>{const v=(P.mx||{})[k]||0;return v>=7?3:v>=5?2:v>=3?1:0;};
+function pathHTML(cat){const ms=catModes(cat);if(ms.length<2)return '';const W=320,step=62,H=ms.length*step+90;const pts=ms.map((k,i)=>[i%2?220:100,40+i*step]);const boss=[160,40+ms.length*step+12];const all=ms.every(k=>starOf(k)>=2);
+ const line=[...pts,boss].map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join(' ');
+ return `<div class="cpath"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cestička pokroku"><path d="${line}" class="pl"/>${pts.map((p,i)=>{const k=ms[i],s=starOf(k);return `<g class="pn ${s?'done':''}" data-pm="${k}" tabindex="0"><circle cx="${p[0]}" cy="${p[1]}" r="24"/><text x="${p[0]}" y="${p[1]+6}" text-anchor="middle" class="pi">${i+1}</text><text x="${p[0]+(i%2?-34:34)}" y="${p[1]-4}" text-anchor="${i%2?'end':'start'}" class="pt">${esc(MODES[k].t)}</text><text x="${p[0]+(i%2?-34:34)}" y="${p[1]+14}" text-anchor="${i%2?'end':'start'}" class="ps">${'★'.repeat(s)}${'☆'.repeat(3-s)}</text></g>`;}).join('')}
+ <g class="pn boss ${all?'open':''} ${(P.boss||{})[cat]?'done':''}" data-boss="${cat}"><circle cx="${boss[0]}" cy="${boss[1]}" r="30"/><text x="${boss[0]}" y="${boss[1]+9}" text-anchor="middle" class="pb">${(P.boss||{})[cat]?'👑':all?'🏰':'🔒'}</text><text x="${boss[0]+42}" y="${boss[1]+5}" class="pt">Veľká skúška</text></g></svg><small>Získaj aspoň ★★ v každej hre a otvorí sa Veľká skúška.</small></div>`;}
+function bossStart(cat){const ms=catModes(cat);const items=[];ms.forEach(k=>{try{items.push(...sample(MODES[k].items(),2));}catch(e){}});MODES.boss={t:'Veľká skúška',d:'',n:()=>10,items:()=>shuffle(items).slice(0,10),ok:()=>false};BOSS=cat;startQuiz('boss');}
+let BOSS=null;
+const _qzEnd21c=qzEnd;qzEnd=function(){const Z=QZ;const r=_qzEnd21c();if(Z&&Z.k==='boss'&&BOSS){if(Z.score>=Math.ceil(Z.list.length*.7)){P.boss=P.boss||{};if(!P.boss[BOSS]){P.boss[BOSS]=1;P.coins+=100;P.xp+=100;save();refreshTop();setTimeout(()=>{say(`Veľkú skúšku si zvládol! Získavaš korunu kategórie a 100 ${curWord(100)}.`,'happy');confetti();guideAnim('a-dance');},2500);}}BOSS=null;}return r;};
+const _renderChall21=renderChall;renderChall=function(){_renderChall21();if(!P||!P.cat)return;const t=document.querySelector('#tab-chall .ctiles');if(!t)return;t.insertAdjacentHTML('beforeend',pathHTML(P.cat));
+ document.querySelectorAll('[data-pm]').forEach(g=>g.onclick=()=>startQuiz(g.dataset.pm));const b=document.querySelector('[data-boss]');if(b)b.onclick=()=>{if(catModes(b.dataset.boss).every(k=>starOf(k)>=2))bossStart(b.dataset.boss);else say('Veľká skúška sa otvorí, keď budeš mať aspoň dve hviezdičky v každej hre na cestičke.');};};
+
+/* ===== 4. Rodičovský zámok a denný limit ===== */
+function parentGate(cb,why){const a=rndi(6,9),b=rndi(6,9);modal(`<h2>🔒 Len pre rodičov</h2><p>${why||'Táto časť je pre dospelých.'} Koľko je ${a} × ${b}?</p><input class="name" id="pgIn" inputmode="numeric" autocomplete="off" style="text-align:center;font-size:24px"><div id="pgMsg"></div><button class="btn gold" id="pgOk">Pokračovať</button><button class="btn ghost" id="mClose">Zrušiť</button>`);
+ $('#mClose').onclick=closeModal;const go=()=>{if(+$('#pgIn').value===a*b){closeModal();setTimeout(cb,60);}else{$('#pgMsg').innerHTML='<p>To nie je správne.</p>';$('#pgIn').value='';}};$('#pgOk').onclick=go;$('#pgIn').addEventListener('keydown',e=>{if(e.key==='Enter')go();});setTimeout(()=>$('#pgIn')&&$('#pgIn').focus(),100);}
+const _parentView21=parentView;parentView=function(){parentGate(()=>{_parentView21();const p=document.querySelector('.pview');if(p)p.insertAdjacentHTML('afterbegin',limitHTML());bindLimit();});};
+const playToday=()=>((P.play||{})[today()]||0);
+function limitHTML(){const L=P.limit||0,m=Math.round(playToday()/60);return `<div class="limitbox"><b>⏳ Denný čas hrania</b><p>Dnes hrané: ${m} min${L?` z ${L} min`:''}</p><div class="trow">${[0,20,30,45,60].map(v=>`<button class="btn small ${L===v?'gold':'ghost'}" data-lim="${v}">${v?v+' min':'bez limitu'}</button>`).join('')}</div></div>`;}
+function bindLimit(){document.querySelectorAll('[data-lim]').forEach(b=>b.onclick=()=>{P.limit=+b.dataset.lim;save();document.querySelector('.limitbox').outerHTML=limitHTML();bindLimit();});}
+let lastAct=Date.now();['click','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,()=>lastAct=Date.now(),{passive:true,capture:true}));
+setInterval(()=>{if(!P||document.hidden||Date.now()-lastAct>90000)return;P.play=P.play||{};const d=today();P.play[d]=(P.play[d]||0)+15;const ks=Object.keys(P.play);if(ks.length>40)delete P.play[ks.sort()[0]];
+ if(P.limit&&P.play[d]>=P.limit*60+(P.extra&&P.extra.d===d?P.extra.s:0))breakTime();else if(Math.random()<.07)save();},15000);
+function breakTime(){if(document.getElementById('brk'))return;save();stopVoice();document.body.insertAdjacentHTML('beforeend',`<div id="brk"><div class="brkbox"><div class="guide">${guideSVG(P.guide,P.worn)}</div><h2>Prestávka pre oči 👀</h2><p>Dnes sme sa naučili veľa nového! Teraz sa poď hrať von alebo si niečo nakresli. Uvidíme sa zajtra.</p><button class="btn ghost small" id="brkMore">Rodič: predĺžiť o 15 minút</button></div></div>`);
+ say('Dnes sme sa naučili veľa nového! Dáme si prestávku pre oči a uvidíme sa zajtra.','happy');$('#brkMore').onclick=()=>parentGate(()=>{P.extra={d:today(),s:((P.extra&&P.extra.d===today())?P.extra.s:0)+900};save();const b=$('#brk');if(b)b.remove();},'Predĺženie hrania.');}
+
+/* ===== 5. Nahlásiť chybu v otázke ===== */
+const REPORT_MAIL='';
+const _qzNext21b=qzNext;qzNext=function(){const r=_qzNext21b();const Z=QZ;if(REPORT_MAIL&&Z&&Z.list[Z.i]&&Z.k!=='test'){const b=$('#qBody');if(b&&!b.querySelector('.repbtn'))b.insertAdjacentHTML('beforeend',`<button class="repbtn" id="repBtn">⚠️ Našiel som chybu v otázke</button>`);const x=Z.list[Z.i];
+ $('#repBtn').onclick=()=>{const good=(x.opts.find(o=>String(o[0])===String(x.good))||[,x.good])[1];const body=`Dobrý deň,\n\nv hre Hlavička je podľa mňa chyba v tejto otázke:\n\nHra: ${MODES[Z.k]?MODES[Z.k].t:Z.k}\nOtázka: ${x.q}\nMožnosti: ${x.opts.map(o=>o[1]).join(' / ')}\nSprávna podľa hry: ${good}\nVysvetlenie: ${x.after||''}\n\nČo je podľa mňa zle:\n\n`;
+  location.href=`mailto:${REPORT_MAIL}?subject=${encodeURIComponent('Hlavička – chyba v otázke')}&body=${encodeURIComponent(body)}`;};}return r;};
+const _say21=say;say=function(t,m){return _say21(P&&P.sex==='f'?String(t).replace('Veľkú skúšku si zvládol!','Veľkú skúšku si zvládla!'):t,m);};
+/* ===== nový obsah ===== */
+/* abeceda */
+const ABC=[['A','ananás','🍍'],['B','banán','🍌'],['C','citrón','🍋'],['Č','čerešňa','🍒'],['D','dúha','🌈'],['E','euro','💶'],['F','futbal','⚽'],['G','gitara','🎸'],['H','hrad','🏰'],['I','ihla','🪡'],['J','jablko','🍎'],['K','kôň','🐴'],['L','lev','🦁'],['Ľ','ľad','🧊'],['M','mačka','🐱'],['N','nos','👃'],['O','oko','👁️'],['P','pes','🐶'],['R','ryba','🐟'],['S','slnko','☀️'],['Š','šašo','🤡'],['T','tiger','🐯'],['Ť','ťava','🐫'],['U','ucho','👂'],['V','vlak','🚂'],['Z','zebra','🦓'],['Ž','žaba','🐸']];
+function abcItem(r){const w=sample(ABC.filter(x=>x[0]!==r[0]),nOpt()-1);return{id:'a'+r[0],q:`Na aké písmeno začína slovo ${r[1]}?`,media:`<div class="kidq">${r[2]}</div>`,opts:shuffle([r].concat(w)).map(x=>[x[0],x[0]]),good:r[0],after:`Áno, ${r[1]} začína na písmeno ${r[0]}.`,big:1,lab:r[0]};}
+/* počítanie s pridávaním a uberaním */
+const NWD={jabĺčko:['jabĺčko','jabĺčka','jabĺčok','🍎'],balón:['balón','balóny','balónov','🎈'],rybička:['rybičku','rybičky','rybičiek','🐟'],autíčko:['autíčko','autíčka','autíčok','🚗']};
+const nw=(n,k)=>n===1?NWD[k][0]:n<5?NWD[k][1]:NWD[k][2];
+function addItem(){const y=ageY(),max=y<=4?5:10,k=pick(Object.keys(NWD)),e=NWD[k][3];let a,b,q,ans,vis;
+ if(Math.random()<.5||y<=4){a=rndi(1,max-1);b=rndi(1,max-a);ans=a+b;q=`Máš ${a} ${nw(a,k)} a dostaneš ešte ${b}. Koľko ich máš spolu?`;vis=`${Array(a).fill(e).join('')} <b>+</b> ${Array(b).fill(e).join('')}`;}
+ else{a=rndi(2,max);b=rndi(1,a-1);ans=a-b;q=`Máš ${a} ${nw(a,k)} a ${b} ${b===1?'dáš':'dáš'} kamarátovi. Koľko ti zostane?`;vis=`${Array(a-b).fill(e).join('')}<span style="opacity:.3">${Array(b).fill(e).join('')}</span>`;}
+ const s=new Set([ans]);let g=0;while(s.size<nOpt()&&g++<200){const v=g<40?ans+rndi(-3,3):rndi(0,max+2);if(v>=0)s.add(v);}
+ return{id:'d',q,media:`<div class="kidcnt">${vis}</div>`,opts:shuffle([...s]).map(v=>[String(v),String(v)]),good:String(ans),after:`Správne, je ich ${ans}.`,big:1,lab:'počítanie s pridávaním'};}
+Object.assign(MODES,{k_abc:{t:'Abeceda',d:'Na aké písmeno začína ananás? Spoznávame písmenká.',n:()=>ABC.length,items:()=>sample(ABC,8).map(abcItem),ok:()=>1},
+ k_add:{t:'Pridaj a uber',d:'Máš dve jabĺčka a dostaneš ešte jedno. Koľko ich máš?',n:()=>20,items:()=>Array.from({length:8},addItem),ok:()=>1}});
+/* čítanie s porozumením: [úroveň, názov, text, [[otázka, [správna, ...]], ...]] */
+const READ=[
+[1,'Mačka Micka','Mačka Micka má biele labky. Rada sa hrá s klbkom vlny. Keď je unavená, spí na okne na slniečku.',[['Aké labky má Micka?',['Biele','Čierne','Hnedé','Ružové']],['S čím sa Micka rada hrá?',['S klbkom vlny','S loptou','S myšou','S kockou']],['Kde Micka spí?',['Na okne','V košíku','Na posteli','V garáži']]]],
+[1,'Výlet k babke','V sobotu išiel Tomáš vlakom k babke. Babka upiekla jablkový koláč. Potom spolu kŕmili sliepky na dvore.',[['Čím išiel Tomáš k babke?',['Vlakom','Autom','Autobusom','Na bicykli']],['Aký koláč upiekla babka?',['Jablkový','Čokoládový','Makový','Tvarohový']],['Koho kŕmili na dvore?',['Sliepky','Kozy','Psa','Kačky']]]],
+[1,'Snehuliak','V noci napadol sneh. Ráno Ema a Lukáš postavili snehuliaka. Namiesto nosa mu dali mrkvu a na hlavu starý hrniec.',[['Čo napadlo v noci?',['Sneh','Lístie','Dážď','Krúpy']],['Čo dali snehuliakovi namiesto nosa?',['Mrkvu','Gombík','Uhlík','Jablko']],['Čo mal snehuliak na hlave?',['Hrniec','Čiapku','Klobúk','Korunu']]]],
+[2,'Stratený pes','Bobík sa v parku zatúlal za veveričkou. Anna ho hľadala celé popoludnie. Nakoniec ho našla pri fontáne, ako pije vodu. Odvtedy ho v parku vodí na vôdzke.',[['Za kým sa Bobík zatúlal?',['Za veveričkou','Za mačkou','Za holubom','Za loptou']],['Kde Anna Bobíka našla?',['Pri fontáne','Pri lavičke','Na ihrisku','Doma']],['Čo Anna odvtedy robí?',['Vodí ho na vôdzke','Nechodí do parku','Nechá ho doma','Kúpi mu loptu']]]],
+[2,'Školský výlet','Trieda 3. B išla na výlet na Devín. Pani učiteľka rozprávala, že hrad stojí nad sútokom Dunaja a Moravy. Deti si na hradbách urobili spoločnú fotku a na obed jedli chlebíky z domu.',[['Kam išla trieda na výlet?',['Na Devín','Do Tatier','Do zoo','Do múzea']],['Nad sútokom ktorých riek stojí hrad?',['Dunaja a Moravy','Váhu a Nitry','Hrona a Ipľa','Dunaja a Váhu']],['Čo jedli deti na obed?',['Chlebíky z domu','Pizzu','Polievku v reštaurácii','Nič']]]],
+[2,'Záhradka','Marek zasadil na jar do záhradky semienka fazule. Každý deň ich polieval. O dva týždne vyrástli malé zelené rastlinky. V lete už mal plnú misku fazúľ.',[['Čo Marek zasadil?',['Fazuľu','Mrkvu','Paradajky','Kvety']],['Ako často ich polieval?',['Každý deň','Raz za týždeň','Nikdy','Len keď pršalo']],['Kedy vyrástli prvé rastlinky?',['O dva týždne','Na druhý deň','O rok','V zime']]]],
+[2,'Hasiči v škole','Do školy prišli hasiči. Ukázali deťom, ako sa hasí malý oheň hasiacim prístrojom. Povedali, že hasičov voláme na číslo 150 alebo 112. Na konci si deti mohli sadnúť do hasičského auta.',[['Kto prišiel do školy?',['Hasiči','Policajti','Lekári','Kuchári']],['Na aké číslo voláme hasičov?',['150 alebo 112','155','158','100']],['Kam si mohli deti sadnúť?',['Do hasičského auta','Do sanitky','Do lietadla','Do traktora']]]],
+[3,'Netopiere','Netopiere sú jediné cicavce, ktoré naozaj lietajú. Cez deň spia v jaskyniach alebo na povalách hlavou dolu. V noci lovia hmyz. V tme sa orientujú pomocou ozveny: vydávajú zvuky a počúvajú, ako sa odrazia od prekážok. Na zimu sa ukladajú k zimnému spánku.',[['Čím sú netopiere výnimočné medzi cicavcami?',['Naozaj lietajú','Kladú vajcia','Žijú vo vode','Nemajú srsť']],['Ako sa netopiere orientujú v tme?',['Pomocou ozveny','Podľa hviezd','Čuchom','Nevidia nič']],['Čo robia netopiere v zime?',['Zimný spánok','Odlietajú na juh','Lovia hmyz','Stavajú hniezda']]]],
+[3,'Štefánik a hviezdy','Milan Rastislav Štefánik sa narodil v Košariskách. Už ako chlapec rád pozoroval oblohu. Vyštudoval astronómiu a pracoval na hvezdárňach vo Francúzsku. Pozoroval aj zatmenia Slnka na rôznych miestach sveta. Počas prvej svetovej vojny sa stal letcom a generálom.',[['Kde sa Štefánik narodil?',['V Košariskách','V Bratislave','V Paríži','V Martine']],['Čo vyštudoval?',['Astronómiu','Medicínu','Právo','Hudbu']],['Čím sa stal počas prvej svetovej vojny?',['Letcom a generálom','Lekárom','Učiteľom','Kráľom']]]],
+[3,'Voda na Zemi','Asi 71 percent povrchu Zeme pokrýva voda. Väčšina je však slaná, v moriach a oceánoch. Sladkej vody je len malá časť a veľa z nej je zamrznutej v ľadovcoch. Preto je dôležité vodou šetriť, napríklad zatvárať kohútik pri čistení zubov.',[['Akú časť povrchu Zeme pokrýva voda?',['Asi 71 percent','Asi 10 percent','Asi polovicu','Takmer celý']],['Kde je veľa sladkej vody?',['Zamrznutá v ľadovcoch','V moriach','V oceánoch','V púšti']],['Ako môžeš šetriť vodou?',['Zatvoriť kohútik pri čistení zubov','Napustiť plnú vaňu','Nechať tiecť vodu','Umývať auto každý deň']]]]];
+function readItems(){const L=ageOf(),pool=READ.filter(r=>r[0]===Math.min(3,L)||(L>=2&&r[0]===L-1));const st=pick(pool.length?pool:READ);
+ return st[3].map((q,i)=>({id:'rd'+READ.indexOf(st)+'_'+i,q:q[0],media:`<div class="story"><b>${esc(st[1])}</b><p>${esc(st[2])}</p></div>`,speak:i===0?`${st[1]}. ${st[2]} ${q[0]}`:q[0],opts:shuffle(q[1].map(v=>[v,v])),good:q[1][0],after:'Áno, presne tak to bolo v príbehu.',lab:st[1]}));}
+MODES.read={t:'Čítanie s porozumením',d:'Prečítaj si krátky príbeh a odpovedz na otázky. Sprievodca ti ho aj prečíta.',n:()=>READ.length,items:readItems,ok:()=>1};
+/* zvyky a rozprávky */
+const ZVY=[[1,'🎅','Kedy chodí na Slovensku Mikuláš?',['6. decembra','24. decembra','1. januára','1. mája'],'Mikuláš chodí 6. decembra a dobrým deťom nechá sladkosti v čižmičke.'],
+[1,'🎄','Kedy je Štedrý večer?',['24. decembra','6. decembra','31. decembra','25. novembra'],'Na Štedrý večer 24. decembra sa rodina stretne pri večeri a pod stromčekom sú darčeky.'],
+[1,'🥚','Čo maľujeme na Veľkú noc?',['Vajíčka – kraslice','Kamene','Tekvice','Šišky'],'Maľované vajíčka sa volajú kraslice.'],
+[1,'💦','Čo robia chlapci na Veľkonočný pondelok?',['Oblievajú a šibú','Sadia stromy','Zdobia stromček','Vyrezávajú tekvice'],'Na Veľkonočný pondelok chlapci oblievajú a šibú dievčatá a dostanú kraslicu.'],
+[2,'🧹','Ktorý deň v decembri chodia Lucie v bielom a vymetajú kúty?',['13. decembra','6. decembra','24. decembra','31. decembra'],'Na Luciu, 13. decembra, chodili ženy v bielom a husím krídlom vymetali zlé sily.'],
+[2,'🍯','Čo sa na Štedrý večer tradične je s medom?',['Oblátky','Palacinky','Chlieb','Lievance'],'Večera začína oblátkami s medom, aby bol celý rok sladký.'],
+[2,'🎭','Ako sa volá obdobie zábav a masiek pred pôstom?',['Fašiangy','Dožinky','Advent','Jánske'],'Fašiangy trvajú od Troch kráľov do Popolcovej stredy a končia pochovávaním basy.'],
+[2,'❄️','Čo hádžu deti na jar do potoka, aby odišla zima?',['Morenu','Snehuliaka','Šibák','Kraslicu'],'Morena je slamená figúra, ktorá predstavuje zimu. Vynášajú ju a hodia do vody.'],
+[2,'🌳','Čo stavajú chlapci v noci na 1. mája?',['Máj – ozdobený strom','Snehuliaka','Vatru','Stan'],'Ozdobený strom máj stavali mládenci pred domom dievčaťa, ktoré sa im páčilo.'],
+[2,'🔥','Čo sa zapaľuje v Jánsku noc?',['Vatry','Sviečky na torte','Lampióny na stromčeku','Ohňostroj'],'V Jánsku noc z 23. na 24. júna sa zapaľujú vatry a preskakujú sa.'],
+[2,'🏠','Ktorá dedina je známa bielymi ornamentmi na drevených domoch?',['Čičmany','Vlkolínec','Terchová','Ždiar'],'V Čičmanoch maľovali na drevenice biele vzory, aby chránili drevo.'],
+[3,'📚','Kto zbieral slovenské ľudové rozprávky v 19. storočí?',['Pavol Dobšinský','Ľudovít Štúr','Janko Kráľ','Milan Rastislav Štefánik'],'Pavol Dobšinský zozbieral a vydal slovenské ľudové rozprávky a povesti.'],
+[3,'🧂','K čomu prirovnala najmladšia dcéra lásku k otcovi v rozprávke Soľ nad zlato?',['K soli','K zlatu','K medu','K vode'],'Kráľ sa najprv nahneval, no neskôr pochopil, že bez soli je jedlo nanič.'],
+[3,'🌸','Po čo poslala macocha Marušku v zime v rozprávke O dvanástich mesiačikoch?',['Po fialky','Po drevo','Po vodu','Po sneh'],'Dvanásť mesiačikov jej pomohlo nájsť fialky, jahody aj jablká uprostred zimy.'],
+[3,'🌾','Ako sa volá oslava konca žatvy?',['Dožinky','Fašiangy','Hody','Advent'],'Na dožinkách sa ďakovalo za úrodu a z klasov sa plietol veniec.']];
+mkBankMode('zvyky','Zvyky a rozprávky','Mikuláš, Lucia, kraslice, Morena, Dobšinského rozprávky a ďalšie slovenské tradície.',ZVY);
+/* doprava a bezpečnosť na internete */
+const BEZ=[[1,'🚦','Kedy môžeš prejsť cez cestu na semafore?',['Na zelenú','Na červenú','Na oranžovú','Kedykoľvek'],'Na zelenú môžeš ísť, ale aj tak sa rozhliadni.'],
+[1,'👀','Kam sa pozrieš, skôr ako prejdeš cez cestu?',['Vľavo, vpravo a ešte raz vľavo','Len dopredu','Do mobilu','Nikam'],'Najprv vľavo, potom vpravo a znova vľavo. Až keď nič nejde, prejdeš.'],
+[1,'🦓','Ako voláme pruhovaný prechod pre chodcov?',['Zebra','Žirafa','Tiger','Rebrík'],'Prechod pre chodcov má biele pruhy ako zebra.'],
+[1,'🌙','Čo máš mať vo tme na oblečení, aby ťa vodiči videli?',['Reflexné prvky','Čiernu bundu','Nič','Klobúk'],'Reflexné pásky svietia v svetle áut, takže ťa vodič vidí z diaľky.'],
+[1,'⚽','Kde sa nesmieš hrať s loptou?',['Na ceste','Na ihrisku','Na záhrade','V telocvični'],'Na ceste jazdia autá. Hrať sa môžeš na ihrisku alebo na záhrade.'],
+[2,'🛑','Aký tvar má dopravná značka STOP?',['Osemuholník','Kruh','Trojuholník','Štvorec'],'Značka STOP je červený osemuholník. Auto musí úplne zastaviť.'],
+[2,'⛑️','Kedy musia deti do 15 rokov nosiť na bicykli prilbu?',['Vždy','Len v zime','Len na diaľnici','Nikdy'],'Deti do 15 rokov musia mať na bicykli prilbu vždy, aj v obci.'],
+[2,'🚶','Kadiaľ ideš mimo obce, keď nie je chodník?',['Po ľavej krajnici oproti autám','Po pravej strane','Stredom cesty','Po železnici'],'Mimo obce chodíme po ľavej krajnici, aby sme autá videli prichádzať.'],
+[2,'🔑','Komu môžeš povedať svoje heslo?',['Len rodičom','Kamarátovi','Komukoľvek online','Všetkým v triede'],'Heslo je tajné. Vedieť ho môžu len rodičia.'],
+[2,'💬','Cudzí človek na internete sa ťa pýta, kde bývaš. Čo urobíš?',['Nepoviem a poviem to rodičom','Poviem mu adresu','Pošlem mu fotku domu','Pozvem ho domov'],'Osobné údaje cudzím ľuďom nedávame. Vždy to povedz rodičom alebo učiteľovi.'],
+[2,'🎁','Vyskočí ti správa: Vyhral si mobil, klikni sem! Čo urobíš?',['Nekliknem a poviem to rodičom','Kliknem','Zadám heslo','Pošlem to kamarátom'],'Takéto správy sú často podvod. Neklikaj a povedz to dospelému.'],
+[3,'🔐','Ktoré heslo je najbezpečnejšie?',['Dlhé, s písmenami, číslami a znakmi','Tvoje meno','123456','heslo'],'Dobré heslo je dlhé a ťažké uhádnuť. Nepoužívaj meno ani dátum narodenia.'],
+[3,'📸','Čo platí o fotke, ktorú zverejníš na internete?',['Môže tam zostať navždy','Za deň zmizne','Uvidí ju len kamarát','Nikto ju neuvidí'],'Aj zmazanú fotku si mohol niekto uložiť. Pred zverejnením sa zamysli.'],
+[3,'😢','Čo je kyberšikana?',['Ubližovanie niekomu cez internet alebo mobil','Hra na počítači','Druh vírusu','Rýchly internet'],'Ak ti niekto ubližuje online, uložte si dôkazy a povedz to dospelému.'],
+[3,'📱','Od koľkých rokov dovoľuje väčšina sociálnych sietí účet?',['Od 13 rokov','Od 6 rokov','Od 9 rokov','Od narodenia'],'Väčšina sociálnych sietí podľa svojich pravidiel dovoľuje účet od 13 rokov.'],
+[3,'🚗','Do akej výšky musí dieťa v aute sedieť v autosedačke?',['Do 150 cm','Do 100 cm','Do 120 cm','Do 180 cm'],'Deti menšie ako 150 centimetrov musia v aute sedieť v detskej autosedačke alebo na podsedáku.']];
+mkBankMode('bezp','Bezpečne na ceste aj online','Semafor, prilba, reflexné prvky, heslá a cudzí ľudia na internete.',BEZ);
+/* nakupovanie a peniaze */
+const eur=v=>(Number.isInteger(v)?String(v):v.toFixed(2).replace('.',','))+' €';
+const SHOPI=[['🍦','zmrzlinu'],['⚽','loptu'],['📒','zošit'],['🧸','plyšáka'],['🍫','čokoládu'],['🎈','balón'],['🖍️','pastelky'],['🥐','rožok']];
+function shopItem(){const a=ageOf(),it=pick(SHOPI),T=Math.random();let q,ans;
+ if(a===1){if(T<.5){const p=rndi(1,4),m=5;ans=m-p;q=`Kupuješ ${it[1]} za ${eur(p)} a platíš ${eur(m)}. Koľko ti vydajú?`;}else{const p=rndi(1,3),n=rndi(2,3);ans=p*n;q=`Jeden ${it[1]==='rožok'?'rožok':'kus'} stojí ${eur(p)}. Koľko zaplatíš za ${n} kusy?`;}}
+ else if(a===2){if(T<.4){const p=rndi(3,17),m=20;ans=m-p;q=`Kupuješ ${it[1]} za ${eur(p)} a platíš dvadsaťeurovkou. Koľko ti vydajú?`;}else if(T<.7){const w=rndi(2,5),s=rndi(3,8);ans=w*s;q=`Každý týždeň si do prasiatka odložíš ${eur(w)}. Koľko budeš mať o ${s} týždňov?`;}else{const p1=rndi(2,9),p2=rndi(2,9);ans=p1+p2;q=`Kúpiš ${it[1]} za ${eur(p1)} a ešte darček za ${eur(p2)}. Koľko zaplatíš spolu?`;}}
+ else{if(T<.5){const p=rndi(11,79)/10,m=10;ans=Math.round((m-p)*100)/100;q=`Kupuješ ${it[1]} za ${eur(p)} a platíš desaťeurovkou. Koľko ti vydajú?`;}else{const p=rndi(20,80),d=[10,20,25,50][rndi(0,3)];ans=p*(100-d)/100;q=`${it[1][0].toUpperCase()+it[1].slice(1)} stojí ${eur(p)} a je zľava ${d} %. Koľko zaplatíš?`;}}
+ const s=new Set([ans]);let g=0;while(s.size<4&&g++<50){const v=Math.round((ans+(a===3?rndi(-30,30)/10:rndi(-3,3)))*100)/100;if(v>0)s.add(v);}
+ return{id:'sh',q,speak:'Prečítaj si úlohu a vypočítaj ju.',media:`<div class="kidq">${it[0]}</div>`,opts:shuffle([...s]).map(v=>[String(v),eur(v)]),good:String(ans),after:`Správne je ${eur(ans)}.`,lab:'nakupovanie'};}
+MODES.shop={t:'Nakupujeme',d:'Koľko ti vydajú? Koľko našetríš do prasiatka? A koľko stojí vec v zľave?',n:()=>30,items:()=>Array.from({length:8},shopItem),ok:()=>1};
+/* sezónne */
+const XMAS=[[1,'🎅','Ako sa volá ten, kto nosí darčeky deťom v USA?',['Santa Claus','Ded Moroz','Befana','Sinterklaas'],'V Amerike nosí darčeky Santa Claus a cestuje na saniach so sobmi.'],
+[1,'🦌','Čo ťahá sane Santa Clausa?',['Soby','Kone','Psy','Kozy'],'Santove sane ťahajú soby. Najznámejší je Rudolf s červeným nosom.'],
+[1,'☀️','Kde majú Vianoce v lete a oslavujú ich na pláži?',['V Austrálii','V Nórsku','V Kanade','Na Slovensku'],'Austrália je na južnej pologuli, takže v decembri je tam leto.'],
+[2,'🧙','Kto v Taliansku nosí darčeky 6. januára?',['Čarodejnica Befana','Mikuláš','Ježiško','Santa Claus'],'Dobrá čarodejnica Befana lieta na metle a dobrým deťom nechá sladkosti.'],
+[2,'🇫🇮','V ktorej krajine je mesto Rovaniemi, kde podľa legendy býva Santa?',['Fínsko','Švédsko','Island','Kanada'],'Rovaniemi leží na polárnom kruhu vo fínskom Laponsku.'],
+[2,'🇳🇱','Kto nosí darčeky v Holandsku 5. decembra?',['Sinterklaas','Befana','Ded Moroz','Joulupukki'],'Sinterklaas prichádza do Holandska loďou a nosí darčeky deťom.'],
+[2,'🪅','V ktorej krajine rozbíjajú deti na Vianoce piñatu plnú sladkostí?',['V Mexiku','V Japonsku','V Nemecku','Vo Fínsku'],'V Mexiku sú počas Vianoc slávnosti posadas a deti rozbíjajú piñaty.'],
+[2,'🇷🇺','Kto nosí darčeky v Rusku?',['Ded Moroz so Snehulienkou','Santa Claus','Befana','Ježiško'],'Ded Moroz, teda Dedo Mráz, chodí so svojou vnučkou Snehulienkou.'],
+[3,'🍗','V ktorej krajine je na Vianoce zvykom jesť vyprážané kura z reštaurácie?',['V Japonsku','V Taliansku','V Grécku','V Brazílii'],'V Japonsku nie sú Vianoce tradičný sviatok, ale veľa rodín si dá vyprážané kura.'],
+[3,'🇮🇸','Koľko vianočných škriatkov chodí na Islande?',['13','3','7','24'],'Na Islande chodí trinásť vianočných škriatkov a každý vystrája iné huncútstva.'],
+[3,'🕯️','Ktorý sviatok svetla oslavujú vo Švédsku 13. decembra?',['Deň svätej Lucie','Deň Zeme','Halloween','Deň vďakyvzdania'],'Dievča v bielych šatách s venčekom sviečok na hlave vedie sprievod a spieva.']];
+const EARTH=[[1,'🌍','Kedy je Deň Zeme?',['22. apríla','1. júna','24. decembra','1. januára'],'Deň Zeme si pripomíname 22. apríla.'],
+[1,'📦','Do ktorej farby kontajnera patrí papier?',['Modrej','Žltej','Zelenej','Hnedej'],'Papier ide do modrého kontajnera.'],
+[1,'🧴','Do ktorej farby kontajnera patria plasty?',['Žltej','Modrej','Zelenej','Červenej'],'Plastové fľaše a obaly patria do žltého kontajnera.'],
+[1,'🍾','Do ktorej farby kontajnera patrí sklo?',['Zelenej','Žltej','Modrej','Hnedej'],'Sklenené fľaše a poháre patria do zeleného kontajnera.'],
+[1,'🚰','Čo urobíš pri čistení zubov, aby si šetril vodou?',['Zatvorím kohútik','Nechám tiecť vodu','Napustím vaňu','Umyjem si aj vlasy'],'Kým si čistíš zuby, zatvor kohútik. Ušetríš veľa vody.'],
+[2,'🥫','Do ktorej farby kontajnera patria kovy a plechovky?',['Červenej','Zelenej','Modrej','Hnedej'],'Kovy a plechovky patria do červeného kontajnera.'],
+[2,'🍌','Kam patrí šupka z banánu?',['Do hnedého kontajnera alebo na kompost','Do žltého','Do modrého','Na zem v lese'],'Šupky a zvyšky z kuchyne sú bioodpad. Z kompostu vznikne hnojivo.'],
+[2,'⏳','Ako dlho sa v prírode rozkladá plastová fľaša?',['Stovky rokov','Jeden deň','Jeden mesiac','Rok'],'Plast sa v prírode rozkladá stovky rokov, preto ho triedime a recyklujeme.'],
+[2,'💡','Čo urobíš, keď odchádzaš z izby?',['Zhasnem svetlo','Nechám všetko zapnuté','Zapnem aj televízor','Otvorím chladničku'],'Zhasínaním šetríme elektrinu aj prírodu.'],
+[3,'🌳','Ktorý prales je najväčší na svete?',['Amazonský prales','Tatranský les','Čierny les','Sibírska tajga v Afrike'],'Amazonský prales v Južnej Amerike je najväčší tropický prales sveta.'],
+[3,'🛡️','Pred čím nás chráni ozónová vrstva?',['Pred nebezpečným ultrafialovým žiarením','Pred dažďom','Pred meteoritmi','Pred vetrom'],'Ozónová vrstva vysoko v atmosfére pohlcuje veľkú časť ultrafialového žiarenia zo Slnka.'],
+[3,'♻️','Čo znamená recyklácia?',['Z odpadu sa vyrobí nová vec','Odpad sa spáli','Odpad sa zakope','Odpad sa vyhodí do mora'],'Z recyklovaného papiera vznikne nový papier a z plechoviek nové plechovky.']];
+mkBankMode('xmas','Vianoce vo svete','Kto nosí darčeky v Taliansku, Holandsku či Rusku a kde majú Vianoce v lete?',XMAS);
+mkBankMode('earth','Deň Zeme','Triedenie odpadu, šetrenie vodou a ako chránime našu planétu.',EARTH);
+const md=()=>{const d=new Date();return (d.getMonth()+1)*100+d.getDate();};
+const _xok=MODES.xmas.ok,_eok=MODES.earth.ok;MODES.xmas.ok=()=>{const v=md();return v>=1115||v<=106;};MODES.earth.ok=()=>{const v=md();return v>=401&&v<=531;};
+/* zaradenie */
+Object.assign(SKMAP,{k_abc:'mali',k_add:'mali',read:'citanie',zvyky:'sk',bezp:'pomoc',shop:'matika',xmas:'kultura',earth:'veda'});
+SKILLS.citanie=['📖','Čítanie s porozumením','Čítajte spolu večer rozprávku a pýtajte sa: kto, kde, čo sa stalo a prečo.'];
+BADGES.push(['citanie','Čitateľ','📖',[10,40,100],()=>(P.sk&&P.sk.citanie?P.sk.citanie.f:0),'správnych odpovedí na prvý pokus']);
+MIS.push(['read3','Odpovedz správne na 3 otázky k príbehu',3,e=>e.ok&&e.k==='read'],['shop3','Vyrieš 3 úlohy z nakupovania',3,e=>e.ok&&e.k==='shop']);
+CATS.forEach(c=>{if(c[0]==='mali')c[3].push('m:k_abc','m:k_add');if(c[0]==='jazyky'){c[2]='Jazyky, čítanie a pravopis';c[3].unshift('m:read');}if(c[0]==='sk')c[3].push('m:zvyky');if(c[0]==='pomoc'){c[2]='Prvá pomoc a bezpečnosť';c[3].push('m:bezp');}
+ if(c[0]==='logika')c[3].push('m:shop');if(c[0]==='den')c[3].push('m:xmas','m:earth');});
+['m:k_abc','m:k_add'].forEach(x=>{SMALL_OK.add(x);PRE_OK.add(x);});['m:read','m:bezp','m:zvyky','m:xmas','m:earth','m:shop'].forEach(x=>PRE_OK.add(x));
+/* deň detí: darček */
+ITEMS.push({id:'h_gift',slot:'hand',name:'Darček ku Dňu detí',special:'Za hranie na Deň detí (1. júna)',d:()=>emo('🎁')});
+setTimeout(function dd(){if(!P){setTimeout(dd,3000);return;}if(md()===601&&!P.items.includes('h_gift')){P.items.push('h_gift');save();say('Všetko najlepšie ku Dňu detí! V šatníku máš darček.','happy');confetti();}},4000);
+/* ===== vlastná vlajka ===== */
+const FPAL=['#D52B1E','#FFFFFF','#0039A6','#00A1DE','#009246','#FFD100','#FF883E','#111111','#7C3AED','#FF5FA2','#8B5A2B'];
+const FLAY=[['h3','3 vodorovné pruhy',3],['h2','2 vodorovné pruhy',2],['v3','3 zvislé pruhy',3],['cross','Kríž',2],['circ','Kruh v strede',2],['diag','Šikmý pruh',2]];
+const FSYM=['','⭐','☀️','🌙','🦁','🦅','🌲','❤️','🐉','🏔️','⚽','🌸'];
+function myFlagSVG(f){const c=f.c,W=300,H=200;let s='';
+ if(f.l==='h3')s=`<rect width="300" height="67" fill="${c[0]}"/><rect y="67" width="300" height="66" fill="${c[1]}"/><rect y="133" width="300" height="67" fill="${c[2]}"/>`;
+ else if(f.l==='h2')s=`<rect width="300" height="100" fill="${c[0]}"/><rect y="100" width="300" height="100" fill="${c[1]}"/>`;
+ else if(f.l==='v3')s=`<rect width="100" height="200" fill="${c[0]}"/><rect x="100" width="100" height="200" fill="${c[1]}"/><rect x="200" width="100" height="200" fill="${c[2]}"/>`;
+ else if(f.l==='cross')s=`<rect width="300" height="200" fill="${c[0]}"/><rect x="80" width="40" height="200" fill="${c[1]}"/><rect y="80" width="300" height="40" fill="${c[1]}"/>`;
+ else if(f.l==='circ')s=`<rect width="300" height="200" fill="${c[0]}"/><circle cx="150" cy="100" r="58" fill="${c[1]}"/>`;
+ else s=`<rect width="300" height="200" fill="${c[0]}"/><path d="M0 200L300 0V60L60 200z" fill="${c[1]}"/>`;
+ const sym=f.s?`<text x="${f.l==='cross'?100:f.l==='v3'?150:150}" y="${f.l==='cross'?100:100}" font-size="${f.l==='circ'?70:80}" text-anchor="middle" dominant-baseline="central">${f.s}</text>`:'';
+ return `<svg class="myflag" viewBox="0 0 ${W} ${H}" role="img" aria-label="Vlastná vlajka">${s}${sym}<rect width="300" height="200" fill="none" stroke="#333" stroke-width="3"/></svg>`;}
+let FED=null;
+function flagEditor(){FED=FED||{l:'h3',c:['#FFFFFF','#0039A6','#D52B1E'],s:'',n:''};const lay=FLAY.find(x=>x[0]===FED.l);
+ modal(`<h2>🎨 Navrhni si vlajku</h2><div id="fePrev">${myFlagSVG(FED)}</div>
+ <p class="lk">Tvar</p><div class="sws">${FLAY.map(([k,t])=>`<button class="btn small ${FED.l===k?'':'ghost'}" data-fl="${k}">${t}</button>`).join('')}</div>
+ ${Array.from({length:lay[2]},(_,i)=>`<p class="lk">Farba ${i+1}</p><div class="sws">${FPAL.map(c=>`<button class="swatch ${FED.c[i]===c?'on':''}" data-fc="${i}" data-v="${c}" style="background:${c}" aria-label="farba"></button>`).join('')}</div>`).join('')}
+ <p class="lk">Znak</p><div class="sws">${FSYM.map(e=>`<button class="btn small ${FED.s===e?'':'ghost'}" data-fs="${e}">${e||'bez znaku'}</button>`).join('')}</div>
+ <input class="name" id="feName" maxlength="20" placeholder="Názov tvojej krajiny" value="${esc(FED.n)}"><button class="btn gold" id="feSave">Uložiť do zbierky</button><button class="btn ghost" id="mClose">Zavrieť</button>`);
+ $('#mClose').onclick=closeModal;$('#feName').oninput=e=>FED.n=e.target.value;
+ document.querySelectorAll('[data-fl]').forEach(b=>b.onclick=()=>{FED.l=b.dataset.fl;while(FED.c.length<3)FED.c.push('#FFD100');flagEditor();});
+ document.querySelectorAll('[data-fc]').forEach(b=>b.onclick=()=>{FED.c[+b.dataset.fc]=b.dataset.v;flagEditor();});
+ document.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>{FED.s=b.dataset.fs;flagEditor();});
+ $('#feSave').onclick=()=>{P.myflags=P.myflags||[];P.myflags.unshift({l:FED.l,c:FED.c.slice(),s:FED.s,n:(FED.n||'Moja krajina').slice(0,20)});P.myflags=P.myflags.slice(0,12);save();FED=null;closeModal();say('Nádherná vlajka! Uložil som ju do tvojej zbierky.','happy');confetti();if(typeof renderColl==='function')renderColl();};}
+const _renderColl23=renderColl;renderColl=function(){_renderColl23();const el=document.querySelector('#tab-coll .pad');if(!el)return;const L=P.myflags||[];
+ el.insertAdjacentHTML('afterbegin',`<div class="card"><h2>Moje vlajky</h2><div class="myflags">${L.map(f=>`<figure>${myFlagSVG(f)}<figcaption>${esc(f.n)}</figcaption></figure>`).join('')}</div><button class="btn small gold" id="feNew">🎨 Navrhni si vlastnú vlajku</button></div>`);$('#feNew').onclick=flagEditor;};
+function moreCards9(){return `<div class="card"><h3>🎨 Navrhni si vlajku</h3><p>Vymysli si vlastnú krajinu, vyber farby a znak a ulož vlajku do zbierky.</p><button class="btn small" id="chFlagEd">Kresliť vlajku</button></div>
+ <div class="card"><h3>👑 Dobrodružstvo: Stratená koruna</h3><p>Kráľovi zmizla koruna! Sleduj stopy cez päť krajín a nájdi ju.${(P.items||[]).includes('crown2')?' ✅ Splnené':''}</p><button class="btn small gold" id="chCrown">Vyraziť po stopách</button></div>`;}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#chFlagEd,#chCrown');if(!t)return;if(t.id==='chFlagEd')flagEditor();else startQuiz('crown');});
+/* ===== dobrodružstvo Stratená koruna ===== */
+const CROWN=[['🗼','Kráľovi Hlavičkovi zmizla koruna! Stopa vedie do Paríža. Čašník pod Eiffelovou vežou šepká: koruna odletela na juh, do krajiny pyramíd.','Do ktorej krajiny máme letieť?',['Egypt','Grécko','Mexiko','Peru']],
+ ['🐫','Pri pyramídach nájdeme odtlačok topánky so znakom kvitnúcej čerešne. Taký nosia v krajine, kde ľudia jedia paličkami sushi.','Kam pokračujeme?',['Japonsko','Taliansko','Kanada','Keňa']],
+ ['🗾','V Tokiu nám rybár povie, že zlodej odplával do krajiny s najväčším pralesom a slávnym karnevalom v Riu.','Ktorá je to krajina?',['Brazília','Nórsko','India','Island']],
+ ['🎭','V Riu sa stopa stratí na lodi, ktorá odplávala do krajiny klokanov a koál.','Kam sa plavíme?',['Austrália','Argentína','Čína','Fínsko']],
+ ['🦘','Klokan nám vráti korunu! Našiel ju v kríkoch. Teraz ju musíme bezpečne odniesť domov, na hrad nad Dunajom v našom hlavnom meste.','Na ktorý hrad korunu vrátime?',['Bratislavský hrad','Spišský hrad','Oravský hrad','Bojnický zámok']]];
+MODES.crown={t:'Stratená koruna',d:'',n:()=>5,items:()=>CROWN.map((r,i)=>({id:'cr'+i,q:r[2],media:`<div class="story"><span class="voce" style="font-size:44px">${r[0]}</span><p>${r[1]}</p></div>`,speak:`${r[1]} ${r[2]}`,opts:shuffle(r[3].map(v=>[v,v])),good:r[3][0],after:i<4?'Výborne, ideme ďalej!':'Hurá! Koruna je späť doma!'})),ok:()=>false};
+ITEMS.push({id:'crown2',slot:'head',name:'Koruna dobrodruha',special:'Za dobrodružstvo Stratená koruna',d:()=>`<path d="M-25 3v-26l12 12 13-20 13 20 12-12v26z" fill="#C0C7D1" ${S}/><circle cx="0" cy="-6" r="4" fill="#2E9E5B"/><circle cx="-15" cy="-4" r="3" fill="#FF5FA2"/><circle cx="15" cy="-4" r="3" fill="#FF5FA2"/>`});
+const _qzEnd23=qzEnd;qzEnd=function(){const Z=QZ;const r=_qzEnd23();if(Z&&Z.k==='crown'&&Z.score>=3&&!P.items.includes('crown2')){P.items.push('crown2');P.coins+=80;save();refreshTop();setTimeout(()=>{say('Našli sme kráľovskú korunu! Za odmenu máš v šatníku Korunu dobrodruha.','happy');confetti();guideAnim('a-dance');},2600);}return r;};
+CATS.forEach(c=>{if(c[0]==='den')c[3].push('chCrown');if(c[0]==='svet')c[3].push('chFlagEd');});['chFlagEd','chCrown'].forEach(x=>PRE_OK.add(x));SMALL_OK.add('chFlagEd');
+/* ===== narodeniny a sviatky ===== */
+ITEMS.push({id:'h_cake',slot:'hand',name:'Narodeninová torta',special:'Darček k narodeninám',d:()=>emo('🎂')});
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da);}
+function holidayMsg(){const d=new Date(),v=(d.getMonth()+1)*100+d.getDate(),e=easter(d.getFullYear()),em=new Date(e.getTime()+864e5);
+ if(P.bd&&P.bd===v)return 'bday';if(v===1206)return 'Dnes je Mikuláša! Už máš čižmičku v okne?';if(v>=1224&&v<=1226)return 'Veselé Vianoce! Prajem ti krásne sviatky plné darčekov a objavovania.';if(v===101)return 'Šťastný nový rok! Aké nové krajiny tento rok objavíme?';
+ if(d.getMonth()===em.getMonth()&&d.getDate()===em.getDate())return 'Dnes je Veľkonočný pondelok! Máš už maľovanú kraslicu?';if(v===422)return 'Dnes je Deň Zeme! Poďme spolu chrániť našu planétu.';if(v===601)return null;
+ if(d.getDay()===5)return 'Hurá, je piatok! Dnes je výborný deň na objavovanie.';return null;}
+const _enter23=enter;enter=function(p,first){const r=_enter23(p,first);if(first)return r;const h=holidayMsg();const y=new Date().getFullYear();
+ if(h==='bday'){if(P.bdy!==y){P.bdy=y;if(!P.items.includes('h_cake'))P.items.push('h_cake');P.coins+=50;save();refreshTop();}setTimeout(()=>{say(`Všetko najlepšie k narodeninám, ${P.name}! Dnes oslavujeme. V šatníku máš tortu a 50 ${curWord(50)} navyše.`,'happy');confetti();guideAnim('a-dance');},1500);}
+ else if(h&&P.hol!==today()){P.hol=today();save();setTimeout(()=>{say(h,'happy');guideAnim('a-jump');},1800);}return r;};
+const _ageSet23=ageSettings;ageSettings=function(){_ageSet23();const box=document.querySelector('#mbox .ageinfo');if(!box)return;const bd=P.bd||0,m=Math.floor(bd/100),d=bd%100;
+ box.insertAdjacentHTML('afterend',`<div class="bdrow"><span>🎂 Narodeniny:</span><select id="bdD"><option value="0">deň</option>${Array.from({length:31},(_,i)=>`<option ${d===i+1?'selected':''}>${i+1}</option>`).join('')}</select><select id="bdM"><option value="0">mesiac</option>${['január','február','marec','apríl','máj','jún','júl','august','september','október','november','december'].map((n,i)=>`<option value="${i+1}" ${m===i+1?'selected':''}>${n}</option>`).join('')}</select></div>`);
+ const up=()=>{const dd=+$('#bdD').value,mm=+$('#bdM').value;P.bd=dd&&mm?mm*100+dd:0;save();};$('#bdD').onchange=up;$('#bdM').onchange=up;};
+/* ===== bez časovača pri príbehoch ===== */
+const _qtStart24=qtStart;qtStart=function(){if(QZ&&['crown','read','rev'].includes(QZ.k))return;return _qtStart24();};
+/* ===== tlač testu a kľúča ===== */
+function printTest(n,withKey){const L=buildTest(n),th=TTHEMES[Math.floor((n-1)/10)];
+ const qs=L.map((x,i)=>{const img=(x.media.match(/src="([^"]+)"/)||[])[1];const abs=img?new URL(img,location.href).href:'';return `<div class="q"><b>${i+1}. ${esc(x.q)}</b>${abs?`<img class="flag" src="${abs}">`:''}<div>${x.opts.map((o,j)=>`<span class="o">${'ABCD'[j]}) ${esc(o[1])}</span>`).join('')}</div></div>`;}).join('');
+ const key=L.map((x,i)=>{const j=x.opts.findIndex(o=>String(o[0])===String(x.good));return `<li>${'ABCD'[j]}) ${esc(x.opts[j][1])}</li>`;}).join('');
+ printWin(`Test č. ${n}`,`<h1>Hlavička – test č. ${n}</h1><p>${th[0]} · ${TDN[tDiff(n)]} · 10 otázok</p><p>Meno: ......................................... &nbsp; Trieda: .............. &nbsp; Body: ....... / 100</p>${qs}${withKey?`<div class="pg"></div><h2>Kľúč odpovedí – test č. ${n}</h2><ol>${key}</ol>`:''}`);}
+const _testKey24=testKey;testKey=function(n){_testKey24(n);const c=$('#mClose');if(c)c.insertAdjacentHTML('beforebegin',`<button class="btn small" id="tPrint">🖨️ Vytlačiť test aj s kľúčom</button>`);$('#tPrint').onclick=()=>printTest(n,true);};
+/* ===== metodický list pre učiteľov ===== */
+const TGUIDE=`<h2>📘 Ako hrať Hlavičku v triede</h2><div class="tguide">
+<p><b>Hlavička – objav svet</b> je bezplatná vzdelávacia hra bez reklám a bez zbierania údajov. Funguje v prehliadači aj ako aplikácia v mobile alebo tablete na adrese <b>hlavickahra.sk</b>.</p>
+<h3>1. Súťaž s testom (10 – 15 minút)</h3><ol><li>Deti si otvoria hru a vytvoria hráča s menom a vekom.</li><li>Učiteľ povie číslo testu (1 – 50). Všetci dostanú rovnaké otázky v rovnakom poradí.</li><li>Na povel „štart“ deti ťuknú <i>Začať test</i>. Na povel „stop“ ťuknú <i>Ukončiť test</i>.</li><li>Výsledok s bodmi a časom ukážu zdvihnutím zariadenia alebo ho učiteľ naskenuje cez <i>Zbierať výsledky cez QR</i>. Pri rovnosti bodov rozhoduje kratší čas.</li><li>Z naskenovaných výsledkov sa dá vytlačiť poradie a diplomy.</li></ol>
+<h3>2. Spoločné hádanie na tabuli</h3><p>V kartičke <i>Škola a skupiny</i> spustite <i>Režim pre triedu</i> na počítači pripojenom k projektoru. Trieda háda nahlas a učiteľ ťuká odpovede.</p>
+<h3>3. Test na papieri</h3><p>Pri každom teste je tlačidlo <i>Odpovede pre učiteľa</i> a v ňom <i>Vytlačiť test aj s kľúčom</i>.</p>
+<h3>Testy podľa tém</h3><p>1 – 10 zemepis · 11 – 20 príroda a veda · 21 – 30 Slovensko a dejiny · 31 – 40 matematika a geometria · 41 – 50 mix. V každej desiatke sú testy 1 – 3 ľahké, 4 – 7 stredné a 8 – 10 ťažké.</p>
+<h3>Väzba na učivo</h3><p>Zemepis a vlastiveda (krajiny, Slovensko, mapa), prírodoveda a fyzika, matematika (jednotky dĺžky, geometria, nakupovanie), slovenský jazyk (vybrané slová, čítanie s porozumením), cudzie jazyky (angličtina, nemčina), dejepis, výchova k bezpečnosti a prvá pomoc.</p>
+<h3>Bezpečnosť a súkromie</h3><p>Hra nemá reklamy ani cookies a nezbiera osobné údaje detí. Všetky výsledky sa ukladajú len v danom zariadení. Počítadlo návštev je anonymné.</p>
+<p class="sm">Autor: Ing. Peter Macho · © 2026</p></div>`;
+function teacherGuide(){modal(`${TGUIDE}<button class="btn small" id="tgPrint">🖨️ Vytlačiť</button><button class="btn ghost" id="mClose">Späť na testy</button>`);$('#mClose').onclick=()=>testsModal();$('#tgPrint').onclick=()=>printWin('Hlavička v triede',TGUIDE.replace(/<h2>/,'<h1>').replace(/<\/h2>/,'</h1>'));}
+/* ===== prístupnosť: väčšie písmo a ľahšie čítanie ===== */
+function applyA11y(){const a=(P&&P.a11y)||{};document.body.classList.toggle('bigtext',!!a.big);document.body.classList.toggle('easyread',!!a.easy);}
+const _enter24=enter;enter=function(p,f){const r=_enter24(p,f);applyA11y();return r;};
+const _ageSet24=ageSettings;ageSettings=function(){_ageSet24();const a=P.a11y||{};const t=document.querySelector('#mbox .tgl');if(!t)return;
+ t.insertAdjacentHTML('afterend',`<label class="tgl"><input type="checkbox" id="a11yBig" ${a.big?'checked':''}> Väčšie písmo</label><label class="tgl"><input type="checkbox" id="a11yEasy" ${a.easy?'checked':''}> Ľahšie čítanie (pre deti s dyslexiou)</label>`);
+ const up=()=>{P.a11y={big:$('#a11yBig').checked,easy:$('#a11yEasy').checked};save();applyA11y();};$('#a11yBig').onchange=up;$('#a11yEasy').onchange=up;};
+/* ===== Finančná gramotnosť ===== */
+/* mince a bankovky (kreslené) */
+const MONEY=[[1,'c'],[2,'c'],[5,'c'],[10,'c'],[20,'c'],[50,'c'],[100,'e1'],[200,'e2'],[500,'b'],[1000,'b'],[2000,'b'],[5000,'b'],[10000,'b']];
+const BNC={500:'#9CA3AF',1000:'#E57373',2000:'#64B5F6',5000:'#FFB74D',10000:'#81C784'};
+const mLab=v=>v<100?v+' c':(v/100)+' €';
+const mWord=v=>{if(v<100)return v===1?'1 cent':v<5?v+' centy':v+' centov';const e=v/100;return e===1?'1 euro':e<5?e+' eurá':e+' eur';};
+function moneySVG(v){const t=MONEY.find(m=>m[0]===v)[1];
+ if(t==='b')return `<svg viewBox="0 0 120 64" class="msvg"><rect x="2" y="2" width="116" height="60" rx="6" fill="${BNC[v]}" stroke="#333" stroke-width="2"/><rect x="10" y="10" width="34" height="44" rx="4" fill="rgba(255,255,255,.45)"/><text x="80" y="42" text-anchor="middle" font-size="26" font-weight="900" fill="#1a1a1a">${v/100} €</text></svg>`;
+ const r=v<=5?22:v<=50?27:v===100?28:31,cx=40,cy=40;
+ if(t==='c')return `<svg viewBox="0 0 80 80" class="msvg"><circle cx="${cx}" cy="${cy}" r="${r}" fill="${v<=5?'#C47A45':'#E2B93B'}" stroke="#6b4a1a" stroke-width="2"/><text x="${cx}" y="${cy+7}" text-anchor="middle" font-size="${r>24?20:17}" font-weight="900" fill="#3b2a0a">${v}c</text></svg>`;
+ const inner=t==='e1'?'#C9CDD3':'#E2B93B',outer=t==='e1'?'#E2B93B':'#C9CDD3';
+ return `<svg viewBox="0 0 80 80" class="msvg"><circle cx="${cx}" cy="${cy}" r="${r}" fill="${outer}" stroke="#555" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="${r*.68}" fill="${inner}"/><text x="${cx}" y="${cy+8}" text-anchor="middle" font-size="22" font-weight="900" fill="#222">${v/100}€</text></svg>`;}
+const NEED=[['🍞','chlieb'],['🥛','mlieko'],['🧥','zimná bunda'],['🪥','zubná kefka'],['💧','voda'],['🍎','jablko']],WANT=[['🎮','videohra'],['🍭','lízanka'],['🧸','plyšák'],['🎈','balón'],['🛹','skateboard'],['🍫','čokoláda']];
+function kMoneyItem(){const y=ageY(),T=Math.random(),n=nOpt();
+ if(T<.3){const pool=MONEY.filter(m=>m[0]<=(y<=4?200:5000)),g=pick(pool),w=sample(pool.filter(m=>m!==g),n-1);return{id:'km'+g[0],q:`Kde ${mWord(g[0]).startsWith('1 ')?'je':'sú'} ${mWord(g[0])}?`,media:'<div class="kidq">🔍</div>',opts:shuffle([g].concat(w)).map(m=>[String(m[0]),mLab(m[0])]),good:String(g[0]),optSvg:1,big:1,after:'Áno, to je ono!',lab:'mince a bankovky'};}
+ if(T<.55){const pool=MONEY.filter(m=>m[0]<=(y<=4?200:10000)),pk=sample(pool,n),g=pk.reduce((a,b)=>b[0]>a[0]?b:a);return{id:'kv',q:'Čo má najväčšiu hodnotu?',media:'<div class="kidq">💰</div>',opts:shuffle(pk).map(m=>[String(m[0]),mLab(m[0])]),good:String(g[0]),optSvg:1,big:1,after:`Áno, ${mLab(g[0])} je z nich najviac.`,lab:'hodnota peňazí'};}
+ if(T<.8){const g=pick(NEED),w=sample(WANT,n-1);return{id:'kn'+g[1],q:'Čo naozaj potrebujeme na život?',media:'<div class="kidq">🤔</div>',opts:shuffle([g].concat(w)).map(x=>[x[1],x[0]]),good:g[1],big:1,after:`Áno, ${g[1]} je potreba. Ostatné sú želania, tie si kúpime, keď nám zvýšia peniaze.`,lab:'potreby a želania'};}
+ const c=rndi(1,y<=4?3:5),s=new Set([c]);while(s.size<n)s.add(rndi(1,y<=4?4:7));return{id:'kc',q:'Koľko eur je tu spolu?',media:`<div class="kidcnt">${Array(c).fill(moneySVG(100)).join('')}</div>`,opts:shuffle([...s]).map(v=>[String(v),String(v)]),good:String(c),big:1,after:`Správne, spolu je to ${c} ${c===1?'euro':c<5?'eurá':'eur'}.`,lab:'počítanie peňazí'};}
+MODES.k_money={t:'Mince a bankovky',d:'Spoznaj eurá a centy, čo má väčšiu hodnotu a čo naozaj potrebujeme.',n:()=>MONEY.length+12,items:()=>Array.from({length:8},kMoneyItem),ok:()=>1};
+const _qzNext25=qzNext;qzNext=function(){const r=_qzNext25();const x=QZ&&QZ.list[QZ.i];if(x&&x.optSvg)document.querySelectorAll('#qBody .opt').forEach(b=>{const v=+b.dataset.k;if(MONEY.find(m=>m[0]===v))b.innerHTML=moneySVG(v);});return r;};
+/* pojmy zo sveta financií */
+const FIN=[[1,'🐷','Kam si môžeš odkladať peniaze, aby si ich nestratil?',['Do pokladničky – prasiatka','Pod vankúš na ulici','Do koša','Do vrecka nohavíc'],'Prasiatko alebo pokladnička je prvé miesto na šetrenie.'],
+[1,'🛒','Čo dostaneš späť, keď v obchode zaplatíš viac, ako vec stojí?',['Výdavok','Zľavu','Darček','Pokutu'],'Rozdiel ti predavač vráti. Tomu hovoríme výdavok.'],
+[1,'🏷️','Čo nám povie cenovka?',['Koľko vec stojí','Ako sa vec volá','Kto ju vyrobil','Kedy ju predali'],'Na cenovke je cena, teda koľko musíme zaplatiť.'],
+[1,'🪙','Koľko centov má jedno euro?',['100','10','50','1000'],'Jedno euro má sto centov.'],
+[1,'🔐','Ako sa volá tajné číslo k platobnej karte?',['PIN','IBAN','SMS','PSČ'],'PIN je tajný kód. Nikomu ho neprezrádzame, ani kamarátovi.'],
+[1,'🧥','Čo z toho je potreba, nie len želanie?',['Zimná bunda','Nová hra','Ďalšia hračka','Sladkosti'],'Potreby sú veci, bez ktorých sa nedá žiť. Želania sú veci, ktoré by sme chceli.'],
+[2,'👛','Čo je kapesné?',['Peniaze, ktoré dieťa pravidelne dostáva na míňanie a šetrenie','Peniaze nájdené na ulici','Plat rodičov','Peniaze v banke'],'S kapesným sa učíš hospodáriť: časť minieš a časť odložíš.'],
+[2,'📒','Čo je rozpočet?',['Plán, koľko peňazí príde a na čo ich minieme','Zoznam hračiek','Bankomat','Druh mince'],'Rozpočet nám pomáha, aby sme nemíňali viac, ako máme.'],
+[2,'💼','Plat, ktorý dostane mama za prácu, je pre rodinu…',['Príjem','Výdavok','Dlh','Daň'],'Príjem sú peniaze, ktoré prichádzajú. Výdavok sú peniaze, ktoré odchádzajú.'],
+[2,'🏠','Platba za nájom bytu alebo za elektrinu je pre rodinu…',['Výdavok','Príjem','Úrok','Zisk'],'Výdavky sú všetko, za čo platíme.'],
+[2,'🏧','Ako sa volá prístroj, z ktorého vyberieme hotovosť kartou?',['Bankomat','Pokladnica','Automat na kávu','Tlačiareň'],'Z bankomatu vyberieme peniaze z účtu. Pri zadávaní PIN-u si zakryjeme klávesnicu.'],
+[2,'📱','Ako voláme platbu kartou alebo mobilom?',['Bezhotovostná platba','Platba v hotovosti','Výdavok','Splátka'],'Pri bezhotovostnej platbe sa peniaze presunú z účtu, nedržíme ich v ruke.'],
+[2,'📺','Prečo reklama ukazuje hračky ako to najlepšie na svete?',['Aby sme ich kúpili','Aby sme sa naučili čítať','Lebo je to vždy pravda','Aby boli hračky lacnejšie'],'Reklama chce predávať. Pred kúpou sa zamysli, či vec naozaj potrebuješ.'],
+[2,'🤝','Kamarát si od teba požičal 2 €. Čo by mal urobiť?',['Vrátiť ich','Nechať si ich','Kúpiť si za ne niečo','Zabudnúť na to'],'Čo si požičiame, to vrátime. Tak vzniká dôvera.'],
+[3,'📈','Čo je úrok?',['Peniaze navyše za požičanie alebo uloženie peňazí','Pokuta za neskorý príchod','Druh bankovky','Zľava v obchode'],'Keď peniaze uložíš v banke, banka ti zaplatí úrok. Keď si požičiaš, úrok platíš ty.'],
+[3,'🏦','Keď si požičiaš peniaze od banky, vrátiš…',['Viac, ako si si požičal','Presne toľko','Menej','Nič'],'K pôžičke sa pripočítava úrok, preto vraciaš viac.'],
+[3,'🎈','Čo je inflácia?',['Rast cien, za rovnaké peniaze kúpime menej','Pokles cien','Nafukovanie balónov','Nová mena'],'Keď je inflácia, rožok, ktorý stál 10 centov, stojí neskôr viac.'],
+[3,'🌱','Čo je investovanie?',['Vloženie peňazí do niečoho, čo môže priniesť zisk aj stratu','Bezpečné schovanie peňazí v prasiatku','Míňanie na hračky','Platenie daní'],'Investícia môže peniaze rozmnožiť, ale môže aj o časť prísť. Riziko treba poznať.'],
+[3,'📜','Čo je akcia firmy?',['Malý podiel na vlastníctve firmy','Zľava v obchode','Reklama','Druh pôžičky'],'Kto vlastní akcie, vlastní kúsok firmy. Hodnota akcie môže stúpať aj klesať.'],
+[3,'🧺','Prečo sa hovorí: nedávaj všetky vajcia do jedného košíka?',['Aby si rozložil riziko','Aby sa vajcia nerozbili v obchode','Lebo košíky sú drahé','Aby si mal viac košíkov'],'Keď peniaze rozdelíš na viac miest, strata na jednom ťa až tak nezasiahne.'],
+[3,'☂️','Na čo slúži poistenie?',['Chráni pred veľkou stratou, napríklad pri nehode','Na zbieranie úrokov','Na nákupy','Na zľavy'],'Platíme malú sumu, poistné, a keď sa stane škoda, poisťovňa pomôže zaplatiť.'],
+[3,'🏛️','Čo je daň?',['Peniaze, ktoré platíme štátu na školy, cesty a nemocnice','Pokuta','Úrok z úveru','Zľava'],'Z daní sa platia veci, ktoré používame všetci.'],
+[3,'🧾','Aká je od roku 2025 základná sadzba DPH na Slovensku?',['23 %','20 %','10 %','5 %'],'Daň z pridanej hodnoty je súčasťou ceny skoro všetkého, čo kupujeme. Základná sadzba je 23 %.'],
+[3,'💶','Čo je čistá mzda?',['To, čo človek dostane na účet po odpočítaní daní a odvodov','Celý plat pred odpočtami','Plat v hotovosti','Peniaze na upratovanie'],'Hrubá mzda je celá suma, čistá je tá, ktorá príde na účet.'],
+[3,'🎣','Príde SMS: Váš účet je zablokovaný, zadajte PIN na tomto odkaze. Čo to je?',['Podvod, nikdy nezadávame PIN','Správa z banky, treba poslúchnuť','Výhra','Reklama na hru'],'Banka nikdy nežiada PIN cez SMS ani e-mail. Takýmto podvodom sa hovorí phishing.'],
+[3,'🛡️','Do akej sumy sú v EÚ chránené vklady jedného človeka v jednej banke?',['Do 100 000 €','Do 1 000 €','Do 10 000 €','Vôbec nie sú chránené'],'Ak by banka skrachovala, vklady do 100 000 € na človeka v jednej banke sú chránené.'],
+[3,'⏳','Prečo sa oplatí začať sporiť čo najskôr?',['Úroky sa pripočítavajú aj k úrokom – zložené úročenie','Lebo neskôr banky zatvoria','Lebo peniaze sa pokazia','Nemá to význam'],'Čím dlhšie peniaze sporíš, tým viac pracujú úroky z úrokov.'],
+[3,'💱','Podľa čoho vymeníš v zmenárni eurá za doláre?',['Podľa výmenného kurzu','Podľa počasia','Podľa PIN-u','Podľa úroku'],'Výmenný kurz hovorí, koľko dolárov dostaneš za jedno euro.']];
+mkBankMode('fin','Svet financií','Úrok, rozpočet, inflácia, investovanie, poistenie či daň – vysvetlené jednoducho.',FIN);
+/* výpočty s peniazmi */
+function finCalc(){const a=ageOf(),T=Math.random();let q,ans,af;
+ if(a===1){if(T<.5){const x=rndi(1,4),y=rndi(1,4);ans=x+y;q=`Máš ${x} € a babka ti dá ešte ${y} €. Koľko máš spolu?`;af=`${x} + ${y} = ${ans} €.`;}else{const x=rndi(5,10),y=rndi(1,x-1);ans=x-y;q=`Máš ${x} € a za ${y} € si kúpiš zmrzlinu. Koľko ti zostane?`;af=`${x} − ${y} = ${ans} €.`;}}
+ else if(a===2){if(T<.35){const k=[2,3,5][rndi(0,2)],w=rndi(3,8);ans=w;q=`Dostávaš ${k} € kapesné týždenne. Koľko týždňov musíš šetriť na hru za ${k*w} €?`;af=`${k*w} : ${k} = ${w} týždňov.`;}
+  else if(T<.7){const p=rndi(20,40),s=[5,10,15][rndi(0,2)],m=rndi(2,4)*10;ans=m-s;q=`Mesačne dostaneš ${m} €. Na jedlo v škole minieš ${s} €. Koľko ti zostane?`;af=`${m} − ${s} = ${ans} €.`;}
+  else{const p=[10,20,40,60][rndi(0,3)];ans=p/2;q=`Hračka stojí ${p} € a je zľava 50 %. Koľko zaplatíš?`;af=`Polovica z ${p} je ${ans} €.`;}}
+ else{if(T<.35){const v=[100,200,500,1000][rndi(0,3)],r=[2,3,4,5][rndi(0,3)];ans=v+v*r/100;q=`Uložíš ${v} € s úrokom ${r} % ročne. Koľko budeš mať po roku?`;af=`${r} % z ${v} je ${v*r/100} €, spolu ${ans} €.`;}
+  else if(T<.6){const p=[2,4,5,10][rndi(0,3)],r=[10,20,50][rndi(0,2)];ans=Math.round(p*(100+r))/100;q=`Lístok stojí ${p} € a cena stúpne o ${r} %. Koľko bude stáť?`;af=`${p} € + ${r} % = ${String(ans).replace('.',',')} €. Tak vyzerá inflácia.`;}
+  else{const v=[100,200,1000][rndi(0,2)];ans=Math.round(v*1.1*1.1*100)/100;q=`Uložíš ${v} € na 10 % ročne a úroky necháš v banke. Koľko budeš mať po dvoch rokoch?`;af=`Po roku ${v*1.1} €, po druhom roku ${String(ans).replace('.',',')} €. To je zložené úročenie.`;}}
+ const s=new Set([ans]);let g=0;while(s.size<4&&g++<60){const d=a===3?Math.round((ans+rndi(-4,4)*(ans>50?5:1))*100)/100:ans+rndi(-3,3);if(d>0)s.add(d);}
+ const f=v=>String(v).replace('.',',')+(af.includes('týždňov')?'':' €');
+ return{id:'fc',q,speak:'Prečítaj si úlohu a vypočítaj ju.',media:'<div class="kidq">🧮</div>',opts:shuffle([...s]).map(v=>[String(v),f(v)]),good:String(ans),after:af,lab:'počítanie s peniazmi'};}
+MODES.fincalc={t:'Počítame s peniazmi',d:'Kapesné, rozpočet, zľavy, úroky a inflácia v príkladoch.',n:()=>30,items:()=>Array.from({length:8},finCalc),ok:()=>1};
+/* simulácia: moje prasiatko */
+const PIGT=[['🍦','Zmrzlina s kamarátmi',2],['🍭','Lízanka pri pokladni',1],['🃏','Zberateľské kartičky',3],['🎮','Hra do mobilu',4],['🍫','Čokoláda',1],['🎈','Balón na jarmoku',2]];
+const PIGE=[['👵','Babka ti dala',5],['🧹','Odmena za pomoc susedovi s upratovaním',3],['😢','Z vrecka vypadla minca',-1],['🎂','Darček kamarátovi na narodeniny',-3],['🪙','V zásuvke sa našla zabudnutá minca',1]];
+let PIG=null;
+function startPig(){const y=ageY(),k=y<=7?3:y<=10?5:10;const goals=y<=7?[['⚽','Lopta',12,'loptu'],['🧸','Plyšák',10,'plyšáka']]:y<=10?[['🛴','Kolobežka',30,'kolobežku'],['🧩','Lego',25,'lego']]:[['🎧','Slúchadlá',60,'slúchadlá'],['🛹','Skateboard',70,'skateboard']];
+ stopVoice();QZ=null;openQuest();$('#qHint').classList.add('hidden');PIG={k,goal:null,goals,w:0,W:6,sav:0,spent:[],log:[]};pigGoal();}
+function pigGoal(){qDots(PIG.W,0);$('#qBody').innerHTML=`<div class="qhead"><h2>Moje prasiatko 🐷</h2></div><div class="story"><p>Každý týždeň dostaneš <b>${PIG.k} € kapesné</b>. Máš ${PIG.W} týždňov. Na čo budeš šetriť?</p></div><div class="opts c2">${PIG.goals.map((g,i)=>`<button class="opt" data-g="${i}"><span style="font-size:40px">${g[0]}</span><br>${g[1]} za ${g[2]} €</button>`).join('')}</div>`;
+ $('#qNext').disabled=true;document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{PIG.goal=PIG.goals[+b.dataset.g];pigWeek();});say('Každý týždeň dostaneš kapesné. Vyber si, na čo budeš šetriť.');}
+function pigBar(){const g=PIG.goal,pc=Math.min(100,Math.round(PIG.sav/g[2]*100));return `<div class="pigbar"><span>🐷 ${PIG.sav} €</span><div class="cbar"><i style="width:${pc}%"></i></div><span>${g[0]} ${g[2]} €</span></div>`;}
+function pigWeek(){PIG.w++;PIG.sav+=PIG.k;qDots(PIG.W,PIG.w-1);const ev=Math.random()<.45?pick(PIGE):null;if(ev){PIG.sav=Math.max(0,PIG.sav+ev[2]);}const t=pick(PIGT);
+ $('#qBody').innerHTML=`<div class="qhead"><h2>${PIG.w}. týždeň</h2></div>${pigBar()}<div class="story"><p>💰 Dostal${P.sex==='f'?'a':''} si ${PIG.k} € kapesné.${ev?`<br>${ev[0]} ${ev[1]}: <b>${ev[2]>0?'+':''}${ev[2]} €</b>.`:''}</p><p>${t[0]} Lákavá ponuka: <b>${t[1]} za ${t[2]} €</b>. Kúpiš si ju?</p></div><div class="opts c2"><button class="opt" id="pgBuy">Kúpim (−${t[2]} €)</button><button class="opt" id="pgSkip">Nechám peniaze v prasiatku</button></div>`;
+ $('#qNext').disabled=true;const go=()=>{if(PIG.w>=PIG.W)pigEnd();else pigWeek();};
+ $('#pgBuy').onclick=()=>{if(PIG.sav>=t[2]){PIG.sav-=t[2];PIG.spent.push(t);}go();};$('#pgSkip').onclick=go;say(`${PIG.w}. týždeň. Kúpiš si to, alebo budeš šetriť?`);}
+function pigEnd(){const g=PIG.goal,ok=PIG.sav>=g[2],sp=PIG.spent.reduce((a,t)=>a+t[2],0);qDots(PIG.W,PIG.W);
+ if(ok){P.coins+=40;P.xp+=40;save();refreshTop();confetti();guideAnim('a-dance');}
+ $('#qBody').innerHTML=`<div class="tres"><div class="tnum">${ok?g[0]+' Podarilo sa!':'🐷 Ešte to nevyšlo'}</div>${pigBar()}<p>${ok?`Našetril${P.sex==='f'?'a':''} si ${PIG.sav} € a kúpiš si ${g[3]} za ${g[2]} €. Zostane ti ${PIG.sav-g[2]} €.`:`Do prasiatka si dal${P.sex==='f'?'a':''} ${PIG.sav} €, na ${g[3]} chýba ešte ${g[2]-PIG.sav} €.`}</p><p>Na drobnosti si minul${P.sex==='f'?'a':''} ${sp} €.${sp?' Stálo to za to?':''}</p><p class="thint">Tip: najprv si odlož na cieľ, až potom míňaj na drobnosti.</p></div>`;
+ const nx=$('#qNext');nx.disabled=false;nx.textContent='Späť na výzvy';nx.onclick=endQuiz;say(ok?'Výborne! Šetrenie sa oplatilo.':'Nevadí. Skús to znova a nechaj viac peňazí v prasiatku.',ok?'happy':'sad');PIG=null;}
+function moreCards10(){return `<div class="card"><h3>🐷 Moje prasiatko</h3><p>Hra na šetrenie: šesť týždňov kapesného, lákavé ponuky a tvoj cieľ. Podarí sa ti našetriť?</p><button class="btn small gold" id="chPig">Hrať</button></div>`;}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#chPig'))startPig();});
+/* kategória Financie */
+Object.assign(SKMAP,{k_money:'financie',fin:'financie',fincalc:'financie',shop:'financie'});
+SKILLS.financie=['💰','Financie','Dajte dieťaťu kapesné a spolu si veďte jednoduchý zošit: koľko prišlo, koľko minulo a koľko je v prasiatku.'];
+BADGES.push(['financie','Finančník','💰',[10,40,100],()=>(P.sk&&P.sk.financie?P.sk.financie.f:0),'správnych odpovedí na prvý pokus']);
+MIS.push(['fin3','Odpovedz správne na 3 otázky o peniazoch',3,e=>e.ok&&e.s==='financie']);
+CATS.forEach(c=>{if(c[0]==='logika')c[3]=c[3].filter(x=>x!=='m:shop');});
+CATS.splice(CATS.findIndex(c=>c[0]==='den'),0,['financie','💰','Financie a peniaze',['chPig','m:k_money','m:shop','m:fin','m:fincalc'],()=>[okCount('fin')+okCount('k_money')+okCount('fincalc')+okCount('shop'),FIN.length+MONEY.length+12+30+30,8]]);
+['m:k_money','chPig'].forEach(x=>{SMALL_OK.add(x);PRE_OK.add(x);});['m:fin','m:fincalc'].forEach(x=>PRE_OK.add(x));
 const NEAR={"is": {"a": "dk", "km": 280, "t": "Najbližšie je Grónsko a to patrí Dánsku.", "d": ["no", "gb", "ca"]}, "mt": {"a": "it", "km": 80, "t": "Najbližšie je talianska Sicília.", "d": ["tn", "ly", "gr"]}, "bh": {"a": "sa", "km": 25, "t": "S Bahrajnom ju spája aj most cez more.", "d": ["ir", "kw", "ae"]}, "jp": {"a": "ru", "km": 40, "t": "Ruský ostrov Sachalin je od japonského ostrova Hokkaido len kúsok.", "d": ["cn", "ph", "kp"]}, "mv": {"a": "in", "km": 130, "t": "Najbližšie sú indické ostrovy Lakadivy.", "d": ["lk", "om", "mu"]}, "ph": {"a": "my", "km": 40, "t": "Najbližšie má k malajzijskej časti ostrova Borneo.", "d": ["id", "jp", "vn"]}, "sg": {"a": "my", "km": 1, "t": "Singapur a Malajziu spája hrádza s cestou, ktorá meria asi kilometer.", "d": ["id", "th", "bn"]}, "lk": {"a": "in", "km": 30, "t": "Medzi Srí Lankou a Indiou je reťaz plytčín a ostrovčekov, volá sa Adamov most.", "d": ["mv", "bd", "mm"]}, "cv": {"a": "sn", "km": 570, "t": "Kapverdy ležia v Atlantiku neďaleko západného pobrežia Afriky.", "d": ["pt", "ma", "gn"]}, "km": {"a": "fr", "km": 70, "t": "Najbližšie je ostrov Mayotte a ten patrí Francúzsku.", "d": ["za", "ke", "tz"]}, "mg": {"a": "fr", "km": 130, "t": "Pri Madagaskare leží malý ostrov Juan de Nova a ten patrí Francúzsku.", "d": ["za", "tz", "ke"]}, "mu": {"a": "fr", "km": 170, "t": "Najbližšie je ostrov Réunion a ten patrí Francúzsku.", "d": ["sc", "mg", "km"]}, "st": {"a": "gq", "km": 190, "t": "Najbližšie je ostrov Bioko a ten patrí Rovníkovej Guinei.", "d": ["ng", "gh", "ao"]}, "sc": {"a": "fr", "km": 210, "t": "Najbližšie sú malé ostrovy Glorieuses a tie patria Francúzsku.", "d": ["mu", "mg", "ke"]}, "ag": {"a": "gb", "km": 40, "t": "Najbližšie je ostrov Montserrat a ten patrí Spojenému kráľovstvu.", "d": ["dm", "lc", "bb"]}, "bs": {"a": "gb", "km": 50, "t": "Najbližšie sú ostrovy Turks a Caicos a tie patria Spojenému kráľovstvu.", "d": ["jm", "ht", "mx"]}, "bb": {"a": "lc", "km": 150, "t": "Barbados je najvýchodnejší ostrov v Karibiku.", "d": ["tt", "gd", "ve"]}, "dm": {"a": "fr", "km": 30, "t": "Dominika leží medzi francúzskymi ostrovmi Guadeloupe a Martinik.", "d": ["ag", "lc", "bb"]}, "gd": {"a": "vc", "km": 6, "t": "Ostrovy Grenadíny si delí Grenada so Svätým Vincentom.", "d": ["tt", "ve", "bb"]}, "jm": {"a": "us", "km": 130, "t": "Najbližšie je malý ostrov Navassa a ten patrí USA.", "d": ["ht", "mx", "hn"]}, "kn": {"a": "nl", "km": 13, "t": "Najbližšie je ostrov Sint Eustatius a ten patrí Holandsku.", "d": ["ag", "dm", "lc"]}, "lc": {"a": "fr", "km": 35, "t": "Najbližšie je ostrov Martinik a ten patrí Francúzsku.", "d": ["bb", "gd", "tt"]}, "vc": {"a": "gd", "km": 6, "t": "Ostrovy Grenadíny si delí Svätý Vincent s Grenadou.", "d": ["bb", "tt", "dm"]}, "tt": {"a": "ve", "km": 11, "t": "Trinidad od Venezuely oddeľuje len úzky morský prieliv.", "d": ["gd", "gy", "co"]}, "au": {"a": "pg", "km": 5, "t": "Austrálsky ostrov Saibai leží len pár kilometrov od Papuy-Novej Guiney.", "d": ["id", "nz", "fj"]}, "fj": {"a": "fr", "km": 280, "t": "Najbližšie sú ostrovy Wallis a Futuna a tie patria Francúzsku.", "d": ["vu", "ws", "nz"]}, "ki": {"a": "us", "km": 220, "t": "Najbližší je malý atol Palmyra a ten patrí USA.", "d": ["mh", "fj", "ws"]}, "mh": {"a": "ki", "km": 340, "t": "Ostrovy oboch krajín ležia v Tichom oceáne neďaleko rovníka.", "d": ["fm", "pw", "jp"]}, "fm": {"a": "pw", "km": 400, "t": "Oba štáty tvoria stovky malých ostrovov v Tichom oceáne.", "d": ["mh", "ph", "jp"]}, "nr": {"a": "ki", "km": 290, "t": "Najbližšie je kiribatský ostrov Banaba.", "d": ["mh", "sb", "fj"]}, "nz": {"a": "au", "km": 620, "t": "Najbližšie je austrálsky ostrov Macquarie, ďaleko na juhu.", "d": ["fj", "to", "pg"]}, "pw": {"a": "id", "km": 220, "t": "Najbližšie sú indonézske ostrovy.", "d": ["ph", "fm", "jp"]}, "ws": {"a": "us", "km": 70, "t": "Najbližšie je Americká Samoa a tá patrí USA.", "d": ["to", "fj", "nz"]}, "sb": {"a": "pg", "km": 10, "t": "Najbližšie je ostrov Bougainville a ten patrí Papue-Novej Guinei.", "d": ["vu", "au", "fj"]}, "to": {"a": "fr", "km": 250, "t": "Najbližšie sú ostrovy Wallis a Futuna a tie patria Francúzsku.", "d": ["ws", "nz", "vu"]}, "vu": {"a": "sb", "km": 150, "t": "Na juhu je blízko aj Nová Kaledónia, ktorá patrí Francúzsku.", "d": ["fj", "au", "pg"]}, "cy": {"a": "tr", "km": 70, "t": "Na sever od Cypru leží Turecko.", "d": ["gr", "eg", "il"]}};
 /* ---------- trest za zlú odpoveď ---------- */
 const PENALTY=2;
