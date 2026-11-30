@@ -1,8 +1,8 @@
-const V='vg-3';
+const V='vg-12';
 const CORE=['./','index.html','manifest.webmanifest','vendor/d3.min.js','vendor/topojson-client.min.js','data/countries.json','data/flags.json','data/world-50m.json','data/world-110m.json','data/audio.json','data/credits.json','data/landmarks.json','data/people.json','icons/icon-192.png','icons/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
-self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;if(/goatcounter\.com|zgo\.at/.test(r.url))return;
  const u=new URL(r.url);
  // zvuky necháme ísť priamo zo siete: prehrávače v telefónoch si ich pýtajú po kúskoch (Range) a iPhone inak nezahrá
  if(r.headers.has('range')||/\/(audio|voice)\//.test(u.pathname)||/\.(mp3|ogg|m4a)$/.test(u.pathname))return;
