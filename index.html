@@ -668,8 +668,20 @@ let VIDX=null,vq=[],va=null;
 if(!(window.claude&&window.claude.use))fetch('voice/index.json').then(r=>r.ok?r.json():null).then(j=>{VIDX=j;}).catch(()=>{});
 const VSPLIT=/(?<=[.!?…])\s+(?=[A-ZÁÄČĎÉÍĹĽŇÓÔŔŠŤÚÝŽ„"(+−-])/;
 function vnorm(t){return String(t).replace(/<[^>]+>/g,'').replace(/ /g,' ').replace(/\s+/g,' ').trim();}
-function clipStop(){vq=[];if(va){try{va.pause();}catch(e){}va=null;}}
-function clipNext(){const id=vq.shift();if(id==null){va=null;return;}const a=new Audio(`voice/${P.guide}/${id}.mp3`);va=a;a.onended=()=>{if(va===a)clipNext();};a.onerror=a.onended;a.play().catch(()=>{});}
+/* hlasy sú zbalené v balíčkoch voice/<sprievodca>/bN-hash.bin; map.json hovorí, kde je ktorá veta */
+const VB={},VBC={};let vgen=0;
+function vbMap(g){if(!VB[g])VB[g]=fetch(`voice/${g}/map.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);return VB[g];}
+function vbChunk(g,f){const k=g+'/'+f;if(!VBC[k])VBC[k]=fetch(`voice/${g}/${f}`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).catch(e=>{delete VBC[k];throw e;});return VBC[k];}
+let VEL=null;const VSIL='data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//NYwAAAAAAAAAAAAEluZm8AAAAPAAAABQAAAhwAd3d3d3d3d3d3d3d3d3d3d3d3d5mZmZmZmZmZmZmZmZmZmZmZmZmZu7u7u7u7u7u7u7u7u7u7u7u7u7vd3d3d3d3d3d3d3d3d3d3d3d3d3f//////////////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQCwAAAAAAAAAIca80aJgAAAAAAAAAAAAAA//MoxAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVV//MoxDsAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//MoxHYAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//MoxLEAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//MoxMQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';
+function vEl(){if(!VEL){VEL=new Audio();VEL.preload='auto';}return VEL;}
+['pointerdown','touchend','keydown'].forEach(ev=>document.addEventListener(ev,()=>{const a=vEl();if(!a.__u&&!a.src){a.__u=1;a.src=VSIL;a.play().catch(()=>{a.__u=0;});}},{passive:true,capture:true}));
+function vbClip(g,id){return vbMap(g).then(m=>{if(!m)throw 0;const k=Math.floor(id/m.c),j=id-k*m.c,o=m.o[k];if(!o||o[j+1]<=o[j])throw 0;return vbChunk(g,m.f[k]).then(b=>b.slice(o[j],o[j+1]));});}
+let VURL=null;
+function clipStop(){vq=[];vgen++;const a=VEL;if(a){try{a.pause();}catch(e){}}va=null;}
+function clipNext(){const id=vq.shift();if(id==null){va=null;return;}const my=vgen,g=P.guide;
+ vbClip(g,id).then(buf=>{if(my!==vgen)return;const a=vEl();if(VURL)URL.revokeObjectURL(VURL);VURL=URL.createObjectURL(new Blob([buf],{type:'audio/mpeg'}));va=a;
+  a.onended=()=>{if(my===vgen)clipNext();};a.onerror=()=>{if(my===vgen)clipNext();};a.src=VURL;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{});})
+ .catch(()=>{if(my===vgen)clipNext();});}
 function clipSpeak(text){clipStop();let t=vnorm(text);if(P.name&&P.name!=='Kamoš')t=t.split(P.name).join('Kamoš');
  vq=t.split(VSPLIT).map(vnorm).filter(Boolean).map(x=>VIDX[x]).filter(x=>x!=null);clipNext();}
 function stopVoice(){try{ttsNS&&ttsNS.stop&&ttsNS.stop();}catch(e){}clipStop();try{window.speechSynthesis&&speechSynthesis.cancel();}catch(e){}}
